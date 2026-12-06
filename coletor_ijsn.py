@@ -4,16 +4,21 @@ Coletor das planilhas (Excel) dos painéis interativos do IJSN.
 Blocos:
   pobreza               https://ijsn.es.gov.br/paineis-interativos/perfil-da-pobreza-no-espirito-santo
   deficit_habitacional  https://ijsn.es.gov.br/paineis-interativos/deficit-habitacional
+  turismo               https://ijsn.es.gov.br/paineis-interativos/turismo
+  economia_criativa     https://ijsn.es.gov.br/publicacoes/boletins/economia-criativa
+                        (boletins: também baixa os PDFs, segue as subpáginas e extrai as tabelas)
 
 Para cada página: encontra os links de planilha (xlsx, xls, ods, csv, zip, Google Drive/Planilhas),
 baixa, compara com a versão anterior (hash) e, quando mudou:
   dados/ijsn/<bloco>/originais/<arquivo>          arquivo original, como veio do site
   dados/ijsn/<bloco>/versoes/<data>_<arquivo>      versão anterior guardada (o IJSN pode revisar os dados)
   dados/ijsn/<bloco>/tabelas/<arquivo>__<aba>.csv  cada aba da planilha convertida em CSV
+  dados/ijsn/<bloco>/tabelas/<arquivo>__p01_t1.csv tabelas extraídas dos PDFs (página 1, tabela 1)
+  dados/ijsn/<bloco>/ijsn_<bloco>_catalogo.csv     lista de tudo o que foi coletado, com os CSVs de cada arquivo
   dados/ijsn/<bloco>/ijsn_<bloco>_controle.json    links encontrados, hashes e datas de coleta
 
 Variáveis de ambiente:
-  BLOCO_IJSN          'todos' (padrão), 'pobreza' ou 'deficit_habitacional'
+  BLOCO_IJSN          'todos' (padrão), 'pobreza', 'deficit_habitacional', 'turismo' ou 'economia_criativa'
   MODO_EXECUCAO       'mensal' (padrão), 'historico_completo' (rebaixa tudo, ignora o checkpoint),
                       'teste_rapido' (só a primeira planilha de cada página), 'apenas_tabular'
                       (reconverte os originais já salvos em CSV, sem acessar o site)
@@ -52,7 +57,20 @@ BLOCOS = {
         "titulo": "Déficit Habitacional",
         "url": "https://ijsn.es.gov.br/paineis-interativos/deficit-habitacional",
     },
+    "turismo": {
+        "titulo": "Economia do Turismo",
+        "url": "https://ijsn.es.gov.br/paineis-interativos/turismo",
+    },
+    "economia_criativa": {
+        "titulo": "Boletins de Economia Criativa",
+        "url": "https://ijsn.es.gov.br/publicacoes/boletins/economia-criativa",
+        # Página de boletins: guarda também os PDFs (extraindo as tabelas) e segue as subpáginas de cada boletim
+        "aceita_pdf": True,
+        "seguir_subpaginas": True,
+    },
 }
+
+LIMITE_SUBPAGINAS = 80
 
 PASTA_BASE = os.path.join("dados", "ijsn")
 
@@ -156,13 +174,26 @@ def url_download_google(url):
     return None
 
 
-def localizar_planilhas(bloco):
-    url_pagina = os.getenv(f"URL_IJSN_{bloco.upper()}", BLOCOS[bloco]["url"])
-    resp = requests.get(url_pagina, headers=HEADERS_HTTP, timeout=60)
+def baixar_html(url):
+    resp = requests.get(url, headers=HEADERS_HTTP, timeout=60)
     resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+    # Passa os bytes: o BeautifulSoup detecta a codificação (evita acentos trocados quando o site não informa)
+    return BeautifulSoup(resp.content, "html.parser")
 
-    achados, vistos = [], set()
+
+def eh_subpagina(url, url_pagina):
+    """Subpágina do mesmo painel/boletim (inclui paginação como /page/2 ou ?page=2)."""
+    u, base = urlparse(url), urlparse(url_pagina)
+    if u.netloc != base.netloc or extensao(url) or u.path.lower().endswith(".pdf"):
+        return False
+    caminho_base = base.path.rstrip("/")
+    if u.path.rstrip("/") == caminho_base:
+        return bool(re.search(r"(page|pagina|start)=\d+", u.query, flags=re.I))
+    return u.path.startswith(caminho_base + "/")
+
+
+def links_de_arquivo(soup, url_pagina, aceita_pdf, contexto=""):
+    achados = []
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         if href.startswith(("#", "mailto:", "javascript:", "tel:")):
@@ -170,6 +201,7 @@ def localizar_planilhas(bloco):
         url = urljoin(url_pagina, href)
         texto = limpar_texto(" ".join([a.get_text(" ", strip=True), a.get("title", ""), a.get("aria-label", "")]))
         texto_norm = normalizar_chave(texto)
+        eh_pdf = urlparse(url).path.lower().endswith(".pdf")
 
         url_dl = url_download_google(url)
         motivo = None
@@ -177,16 +209,63 @@ def localizar_planilhas(bloco):
             motivo = "google"
         elif extensao(url):
             url_dl, motivo = url, "extensao"
-        elif any(p in texto_norm for p in PALAVRAS_LINK_DADOS) and not urlparse(url).path.lower().endswith(".pdf"):
+        elif eh_pdf and aceita_pdf:
+            url_dl, motivo = url, "pdf"
+        elif any(p in texto_norm for p in PALAVRAS_LINK_DADOS) and not eh_pdf:
             url_dl, motivo = url, "texto do link"
-        if not url_dl or url_dl in vistos:
-            continue
-        vistos.add(url_dl)
-        achados.append({"url": url_dl, "url_original": url, "texto": texto, "motivo": motivo})
+        if url_dl:
+            texto_final = texto if not contexto else f"{contexto} | {texto}" if texto else contexto
+            achados.append({"url": url_dl, "url_original": url, "texto": texto_final, "motivo": motivo})
+    return achados
+
+
+def localizar_planilhas(bloco):
+    cfg = BLOCOS[bloco]
+    url_pagina = os.getenv(f"URL_IJSN_{bloco.upper()}", cfg["url"])
+    soup = baixar_html(url_pagina)
+    aceita_pdf = cfg.get("aceita_pdf", False)
+
+    candidatos = links_de_arquivo(soup, url_pagina, aceita_pdf)
+
+    if cfg.get("seguir_subpaginas"):
+        # Percorre em cadeia as subpáginas (boletins e paginação como /page/2), até o limite
+        def subpaginas_de(sopa, origem):
+            for a in sopa.find_all("a", href=True):
+                sub = urljoin(origem, a["href"].strip()).split("#")[0]
+                if eh_subpagina(sub, url_pagina):
+                    yield sub
+
+        visitadas = {url_pagina.rstrip("/")}
+        fila = [s for s in subpaginas_de(soup, url_pagina)]
+        abertas = 0
+        while fila and abertas < LIMITE_SUBPAGINAS:
+            sub = fila.pop(0)
+            if sub.rstrip("/") in visitadas:
+                continue
+            visitadas.add(sub.rstrip("/"))
+            abertas += 1
+            try:
+                sopa_sub = baixar_html(sub)
+            except Exception as e:
+                log(f"   [AVISO] Falha ao abrir subpágina {sub}: {e}")
+                continue
+            tag_titulo = sopa_sub.find("h1") or sopa_sub.find("title")
+            titulo = limpar_texto(tag_titulo.get_text(" ", strip=True)) if tag_titulo else ""
+            candidatos.extend(links_de_arquivo(sopa_sub, sub, aceita_pdf, contexto=titulo))
+            fila.extend(s for s in subpaginas_de(sopa_sub, sub) if s.rstrip("/") not in visitadas)
+        log(f"[IJSN] {bloco}: {abertas} subpágina(s) verificada(s)")
+        if fila and abertas >= LIMITE_SUBPAGINAS:
+            aviso(f"[{bloco}] Limite de {LIMITE_SUBPAGINAS} subpáginas atingido; alguns boletins podem ter ficado de fora.")
+
+    achados, vistos = [], set()
+    for it in candidatos:
+        if it["url"] not in vistos:
+            vistos.add(it["url"])
+            achados.append(it)
 
     # Links de dados costumam ficar também em iframes/embeds; registra para ajudar no diagnóstico
     iframes = [urljoin(url_pagina, f.get("src", "")) for f in soup.find_all(["iframe", "embed"]) if f.get("src")]
-    log(f"[IJSN] {bloco}: {len(achados)} link(s) de planilha em {url_pagina}")
+    log(f"[IJSN] {bloco}: {len(achados)} arquivo(s) de dados em {url_pagina}")
     for it in achados:
         log(f"   - {it['texto'] or '(sem texto)'} -> {it['url']} [{it['motivo']}]")
     if not achados:
@@ -216,6 +295,8 @@ def detectar_formato(caminho, ext_hint=None):
         return "zip"
     if inicio.startswith(b"\xd0\xcf\x11\xe0"):
         return "xls"
+    if b"%PDF" in inicio[:16]:
+        return "pdf"
     if inicio.lstrip().lower().startswith((b"<!doctype", b"<html", b"<?xml", b"<head")):
         return "html"
     return "csv" if ext_hint == ".csv" else "desconhecido"
@@ -229,7 +310,8 @@ def nome_do_arquivo(resp, url, formato):
         partes = [p for p in unquote(urlparse(url).path).split("/") if p and p not in ("download", "export", "uc")]
         nome = partes[-1] if partes else "planilha"
     raiz, ext = os.path.splitext(nome)
-    ext_certa = {"xlsx": ".xlsx", "xls": ".xls", "ods": ".ods", "csv": ".csv", "zip": ".zip"}.get(formato, ext)
+    ext_certa = {"xlsx": ".xlsx", "xls": ".xls", "ods": ".ods", "csv": ".csv", "zip": ".zip",
+                 "pdf": ".pdf"}.get(formato, ext)
     return nome_seguro(raiz) + (ext_certa or ext).lower()
 
 
@@ -279,6 +361,34 @@ def converter_para_csv(caminho_original, formato, pasta_tabelas):
     return resumo
 
 
+def extrair_tabelas_pdf(caminho_pdf, pasta_tabelas):
+    """Extrai as tabelas de um PDF (boletins) para CSV: <arquivo>__p<página>_t<n>.csv"""
+    import pdfplumber
+
+    radical = nome_seguro(os.path.splitext(os.path.basename(caminho_pdf))[0])
+    for antigo in glob.glob(os.path.join(pasta_tabelas, f"{radical}__*.csv")):
+        os.remove(antigo)
+    resumo = []
+    with pdfplumber.open(caminho_pdf) as pdf:
+        for n_pag, pagina in enumerate(pdf.pages, start=1):
+            for n_tab, tabela in enumerate(pagina.extract_tables() or [], start=1):
+                linhas = [[limpar_texto(c) for c in linha] for linha in tabela if any(limpar_texto(c) for c in linha)]
+                if len(linhas) < 2:
+                    continue
+                df = pd.DataFrame(linhas).replace("", pd.NA).dropna(axis=1, how="all")
+                destino = os.path.join(pasta_tabelas, f"{radical}__p{n_pag:02d}_t{n_tab}.csv")
+                df.to_csv(destino, index=False, header=False, encoding="utf-8-sig")
+                resumo.append({"aba": f"página {n_pag}, tabela {n_tab}", "csv": os.path.basename(destino),
+                               "linhas": len(df), "colunas": df.shape[1]})
+    return resumo
+
+
+def converter(caminho, formato, pasta_tabelas):
+    if formato == "pdf":
+        return extrair_tabelas_pdf(caminho, pasta_tabelas)
+    return converter_para_csv(caminho, formato, pasta_tabelas)
+
+
 def extrair_planilhas_do_zip(caminho_zip, pasta_destino):
     extraidos = []
     with zipfile.ZipFile(caminho_zip) as z:
@@ -299,6 +409,12 @@ def extrair_planilhas_do_zip(caminho_zip, pasta_destino):
 
 def processar_arquivo(item, p, controle):
     url = item["url"]
+    reg = controle["arquivos"].get(url)
+    if (reg and reg.get("formato") == "pdf" and not IGNORAR_CHECKPOINT
+            and os.path.exists(os.path.join(p["originais"], reg.get("arquivo", "")))):
+        log(f"   -> [CHECKPOINT] {reg['arquivo']} já coletado.")
+        return False
+
     with tempfile.TemporaryDirectory() as tmp:
         caminho, sha, resp = baixar(url, tmp)
         formato = detectar_formato(caminho, extensao(url))
@@ -306,7 +422,6 @@ def processar_arquivo(item, p, controle):
             raise ValueError(f"o link não devolveu uma planilha (formato: {formato})")
 
         nome = nome_do_arquivo(resp, url, formato)
-        reg = controle["arquivos"].get(url)
         destino = os.path.join(p["originais"], nome)
         if reg and reg.get("sha256") == sha and os.path.exists(destino) and not IGNORAR_CHECKPOINT:
             log(f"   -> [SEM ALTERAÇÃO] {nome}")
@@ -325,7 +440,7 @@ def processar_arquivo(item, p, controle):
     abas = []
     for plan in planilhas:
         fmt = detectar_formato(plan, os.path.splitext(plan)[1])
-        abas.extend(converter_para_csv(plan, fmt, p["tabelas"]))
+        abas.extend(converter(plan, fmt, p["tabelas"]))
 
     controle["arquivos"][url] = {
         "texto_link": item["texto"],
@@ -337,7 +452,7 @@ def processar_arquivo(item, p, controle):
         "abas": abas,
         "coletado_em": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
-    log(f"   [OK] {nome} ({formato}) -> {len(abas)} aba(s) convertida(s) em CSV")
+    log(f"   [OK] {nome} ({formato}) -> {len(abas)} {'tabela(s)' if formato == 'pdf' else 'aba(s)'} em CSV")
     return True
 
 
@@ -346,9 +461,29 @@ def reconverter(bloco):
     total = 0
     for plan in sorted(glob.glob(os.path.join(p["originais"], "*"))):
         fmt = detectar_formato(plan, os.path.splitext(plan)[1])
-        if fmt in ("xlsx", "xls", "ods", "csv"):
-            total += len(converter_para_csv(plan, fmt, p["tabelas"]))
+        if fmt in ("xlsx", "xls", "ods", "csv", "pdf"):
+            total += len(converter(plan, fmt, p["tabelas"]))
     log(f"[IJSN] {bloco}: {total} aba(s) reconvertida(s) a partir dos originais.")
+
+
+def gerar_catalogo(bloco):
+    """dados/ijsn/<bloco>/ijsn_<bloco>_catalogo.csv: um arquivo coletado por linha, com suas tabelas."""
+    p = pastas(bloco)
+    controle = carregar_json(p["controle"], {"arquivos": {}})
+    linhas = []
+    for url, reg in sorted(controle.get("arquivos", {}).items(), key=lambda kv: kv[1].get("arquivo", "")):
+        linhas.append({
+            "titulo_ou_link": reg.get("texto_link", ""),
+            "arquivo_original": f"originais/{reg.get('arquivo', '')}",
+            "formato": reg.get("formato", ""),
+            "tabelas_csv": len(reg.get("abas", [])),
+            "lista_csv": "; ".join(f"tabelas/{a['csv']}" for a in reg.get("abas", [])),
+            "coletado_em": reg.get("coletado_em", ""),
+            "url": url,
+        })
+    if linhas:
+        pd.DataFrame(linhas).to_csv(os.path.join(p["base"], f"ijsn_{bloco}_catalogo.csv"),
+                                    index=False, encoding="utf-8-sig")
 
 
 def processar_bloco(bloco):
@@ -376,6 +511,7 @@ def processar_bloco(bloco):
         controle["url_pagina"] = url_pagina
         controle["ultima_mudanca"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         salvar_json(p["controle"], controle)
+    gerar_catalogo(bloco)
     return erros
 
 
