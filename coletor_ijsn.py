@@ -1,0 +1,400 @@
+"""
+Coletor das planilhas (Excel) dos painéis interativos do IJSN.
+
+Blocos:
+  pobreza               https://ijsn.es.gov.br/paineis-interativos/perfil-da-pobreza-no-espirito-santo
+  deficit_habitacional  https://ijsn.es.gov.br/paineis-interativos/deficit-habitacional
+
+Para cada página: encontra os links de planilha (xlsx, xls, ods, csv, zip, Google Drive/Planilhas),
+baixa, compara com a versão anterior (hash) e, quando mudou:
+  dados/ijsn/<bloco>/originais/<arquivo>          arquivo original, como veio do site
+  dados/ijsn/<bloco>/versoes/<data>_<arquivo>      versão anterior guardada (o IJSN pode revisar os dados)
+  dados/ijsn/<bloco>/tabelas/<arquivo>__<aba>.csv  cada aba da planilha convertida em CSV
+  dados/ijsn/<bloco>/ijsn_<bloco>_controle.json    links encontrados, hashes e datas de coleta
+
+Variáveis de ambiente:
+  BLOCO_IJSN          'todos' (padrão), 'pobreza' ou 'deficit_habitacional'
+  MODO_EXECUCAO       'mensal' (padrão), 'historico_completo' (rebaixa tudo, ignora o checkpoint),
+                      'teste_rapido' (só a primeira planilha de cada página), 'apenas_tabular'
+                      (reconverte os originais já salvos em CSV, sem acessar o site)
+  IGNORAR_CHECKPOINT  'true' para regravar mesmo sem mudança
+"""
+
+import os
+import re
+import json
+import glob
+import shutil
+import hashlib
+import zipfile
+import tempfile
+import unicodedata
+from datetime import datetime
+from urllib.parse import urljoin, urlparse, unquote, parse_qs
+
+import requests
+import pandas as pd
+from bs4 import BeautifulSoup
+
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal").strip().lower()
+IGNORAR_CHECKPOINT = (
+    os.getenv("IGNORAR_CHECKPOINT", "false").strip().lower() == "true"
+    or MODO_EXECUCAO == "historico_completo"
+)
+BLOCO_IJSN = os.getenv("BLOCO_IJSN", "todos").strip().lower()
+
+BLOCOS = {
+    "pobreza": {
+        "titulo": "Perfil da Pobreza no Espírito Santo",
+        "url": "https://ijsn.es.gov.br/paineis-interativos/perfil-da-pobreza-no-espirito-santo",
+    },
+    "deficit_habitacional": {
+        "titulo": "Déficit Habitacional",
+        "url": "https://ijsn.es.gov.br/paineis-interativos/deficit-habitacional",
+    },
+}
+
+PASTA_BASE = os.path.join("dados", "ijsn")
+
+HEADERS_HTTP = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+}
+
+EXTENSOES = (".xlsx", ".xlsm", ".xls", ".ods", ".csv", ".zip")
+PALAVRAS_LINK_DADOS = (
+    "excel", "planilha", "xlsx", "xls", "download dos dados", "baixar dados", "baixe os dados",
+    "base de dados", "download da base", "tabela de dados", "dados em excel",
+)
+
+
+# ---------------------------------------------------------------------------
+# Utilidades
+# ---------------------------------------------------------------------------
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def aviso(msg):
+    print(f"::warning::{msg}", flush=True)
+
+
+def limpar_texto(txt):
+    return re.sub(r"\s+", " ", str(txt or "")).strip()
+
+
+def normalizar_chave(txt):
+    sem_acento = "".join(
+        c for c in unicodedata.normalize("NFD", str(txt or ""))
+        if unicodedata.category(c) != "Mn"
+    )
+    return re.sub(r"\s+", " ", sem_acento).strip().lower()
+
+
+def nome_seguro(txt, limite=90):
+    base = re.sub(r"[^A-Za-z0-9._-]+", "_", normalizar_chave(txt)).strip("._")
+    return (base or "arquivo")[:limite]
+
+
+def carregar_json(caminho, padrao):
+    if os.path.exists(caminho):
+        try:
+            with open(caminho, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            log(f"   [AVISO] Falha ao ler {caminho}: {e}")
+    return padrao
+
+
+def salvar_json(caminho, dados):
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=2)
+
+
+def pastas(bloco):
+    base = os.path.join(PASTA_BASE, bloco)
+    p = {
+        "base": base,
+        "originais": os.path.join(base, "originais"),
+        "versoes": os.path.join(base, "versoes"),
+        "tabelas": os.path.join(base, "tabelas"),
+        "controle": os.path.join(base, f"ijsn_{bloco}_controle.json"),
+    }
+    for k in ("originais", "versoes", "tabelas"):
+        os.makedirs(p[k], exist_ok=True)
+    return p
+
+
+# ---------------------------------------------------------------------------
+# Localização dos links de planilha
+# ---------------------------------------------------------------------------
+
+def extensao(url):
+    caminho = unquote(urlparse(url).path).lower()
+    for ext in sorted(EXTENSOES, key=len, reverse=True):
+        if caminho.endswith(ext) or f"{ext}/" in caminho:
+            return ext
+    return None
+
+
+def url_download_google(url):
+    """Converte links de visualização do Google Drive/Planilhas em links de download."""
+    u = urlparse(url)
+    if "docs.google.com" in u.netloc and "/spreadsheets/d/" in u.path:
+        id_ = u.path.split("/spreadsheets/d/")[1].split("/")[0]
+        return f"https://docs.google.com/spreadsheets/d/{id_}/export?format=xlsx"
+    if "drive.google.com" in u.netloc:
+        m = re.search(r"/file/d/([^/]+)", u.path)
+        id_ = m.group(1) if m else (parse_qs(u.query).get("id") or [None])[0]
+        if id_:
+            return f"https://drive.google.com/uc?export=download&id={id_}"
+    return None
+
+
+def localizar_planilhas(bloco):
+    url_pagina = os.getenv(f"URL_IJSN_{bloco.upper()}", BLOCOS[bloco]["url"])
+    resp = requests.get(url_pagina, headers=HEADERS_HTTP, timeout=60)
+    resp.raise_for_status()
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    achados, vistos = [], set()
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if href.startswith(("#", "mailto:", "javascript:", "tel:")):
+            continue
+        url = urljoin(url_pagina, href)
+        texto = limpar_texto(" ".join([a.get_text(" ", strip=True), a.get("title", ""), a.get("aria-label", "")]))
+        texto_norm = normalizar_chave(texto)
+
+        url_dl = url_download_google(url)
+        motivo = None
+        if url_dl:
+            motivo = "google"
+        elif extensao(url):
+            url_dl, motivo = url, "extensao"
+        elif any(p in texto_norm for p in PALAVRAS_LINK_DADOS) and not urlparse(url).path.lower().endswith(".pdf"):
+            url_dl, motivo = url, "texto do link"
+        if not url_dl or url_dl in vistos:
+            continue
+        vistos.add(url_dl)
+        achados.append({"url": url_dl, "url_original": url, "texto": texto, "motivo": motivo})
+
+    # Links de dados costumam ficar também em iframes/embeds; registra para ajudar no diagnóstico
+    iframes = [urljoin(url_pagina, f.get("src", "")) for f in soup.find_all(["iframe", "embed"]) if f.get("src")]
+    log(f"[IJSN] {bloco}: {len(achados)} link(s) de planilha em {url_pagina}")
+    for it in achados:
+        log(f"   - {it['texto'] or '(sem texto)'} -> {it['url']} [{it['motivo']}]")
+    if not achados:
+        aviso(
+            f"[{bloco}] Nenhum link de planilha encontrado em {url_pagina}. "
+            "O link pode ser gerado por JavaScript ou estar dentro do painel."
+        )
+        for src in iframes:
+            log(f"   [INFO] Painel/iframe na página: {src}")
+    return url_pagina, achados
+
+
+# ---------------------------------------------------------------------------
+# Download e conversão
+# ---------------------------------------------------------------------------
+
+def detectar_formato(caminho, ext_hint=None):
+    with open(caminho, "rb") as f:
+        inicio = f.read(1024)
+    if inicio.startswith(b"PK"):
+        with zipfile.ZipFile(caminho) as z:
+            nomes = z.namelist()
+        if any(n.startswith("xl/") for n in nomes):
+            return "xlsx"
+        if "content.xml" in nomes and "mimetype" in nomes:
+            return "ods"
+        return "zip"
+    if inicio.startswith(b"\xd0\xcf\x11\xe0"):
+        return "xls"
+    if inicio.lstrip().lower().startswith((b"<!doctype", b"<html", b"<?xml", b"<head")):
+        return "html"
+    return "csv" if ext_hint == ".csv" else "desconhecido"
+
+
+def nome_do_arquivo(resp, url, formato):
+    cd = resp.headers.get("Content-Disposition", "")
+    m = re.search(r"filename\*=(?:UTF-8'')?([^;]+)|filename=\"?([^\";]+)\"?", cd, flags=re.I)
+    nome = unquote((m.group(1) or m.group(2)).strip().strip('"')) if m else ""
+    if not nome:
+        partes = [p for p in unquote(urlparse(url).path).split("/") if p and p not in ("download", "export", "uc")]
+        nome = partes[-1] if partes else "planilha"
+    raiz, ext = os.path.splitext(nome)
+    ext_certa = {"xlsx": ".xlsx", "xls": ".xls", "ods": ".ods", "csv": ".csv", "zip": ".zip"}.get(formato, ext)
+    return nome_seguro(raiz) + (ext_certa or ext).lower()
+
+
+def baixar(url, pasta_tmp):
+    caminho = os.path.join(pasta_tmp, "download.bin")
+    sha = hashlib.sha256()
+    with requests.get(url, headers=HEADERS_HTTP, timeout=180, stream=True, allow_redirects=True) as r:
+        r.raise_for_status()
+        with open(caminho, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                if chunk:
+                    f.write(chunk)
+                    sha.update(chunk)
+        return caminho, sha.hexdigest(), r
+
+
+def ler_abas(caminho, formato):
+    """Devolve {nome_da_aba: DataFrame bruto (sem cabeçalho inferido)}."""
+    if formato == "csv":
+        for enc in ("utf-8-sig", "latin-1"):
+            try:
+                with open(caminho, encoding=enc) as f:
+                    amostra = f.read(4096)
+                sep = max([";", ",", "\t"], key=amostra.count)
+                return {"csv": pd.read_csv(caminho, sep=sep, header=None, dtype=str, encoding=enc,
+                                           keep_default_na=False)}
+            except UnicodeDecodeError:
+                continue
+    engine = {"xlsx": "openpyxl", "xls": "xlrd", "ods": "odf"}[formato]
+    return pd.read_excel(caminho, sheet_name=None, header=None, dtype=str, engine=engine)
+
+
+def converter_para_csv(caminho_original, formato, pasta_tabelas):
+    """Converte cada aba em CSV. Remove CSVs antigos do mesmo arquivo (abas podem ter sido renomeadas)."""
+    radical = nome_seguro(os.path.splitext(os.path.basename(caminho_original))[0])
+    for antigo in glob.glob(os.path.join(pasta_tabelas, f"{radical}__*.csv")):
+        os.remove(antigo)
+
+    resumo = []
+    for aba, df in ler_abas(caminho_original, formato).items():
+        df = df.replace(r"^\s*$", pd.NA, regex=True).dropna(how="all").dropna(axis=1, how="all")
+        if df.empty:
+            continue
+        destino = os.path.join(pasta_tabelas, f"{radical}__{nome_seguro(aba, 60)}.csv")
+        df.to_csv(destino, index=False, header=False, encoding="utf-8-sig")
+        resumo.append({"aba": str(aba), "csv": os.path.basename(destino), "linhas": len(df), "colunas": df.shape[1]})
+    return resumo
+
+
+def extrair_planilhas_do_zip(caminho_zip, pasta_destino):
+    extraidos = []
+    with zipfile.ZipFile(caminho_zip) as z:
+        for info in z.infolist():
+            ext = os.path.splitext(info.filename.lower())[1]
+            if info.is_dir() or ext not in (".xlsx", ".xlsm", ".xls", ".ods", ".csv"):
+                continue
+            destino = os.path.join(pasta_destino, nome_seguro(os.path.splitext(os.path.basename(info.filename))[0]) + ext)
+            with z.open(info) as src, open(destino, "wb") as dst:  # nome próprio: evita caminhos do zip
+                shutil.copyfileobj(src, dst)
+            extraidos.append(destino)
+    return extraidos
+
+
+# ---------------------------------------------------------------------------
+# Processamento por bloco
+# ---------------------------------------------------------------------------
+
+def processar_arquivo(item, p, controle):
+    url = item["url"]
+    with tempfile.TemporaryDirectory() as tmp:
+        caminho, sha, resp = baixar(url, tmp)
+        formato = detectar_formato(caminho, extensao(url))
+        if formato in ("html", "desconhecido"):
+            raise ValueError(f"o link não devolveu uma planilha (formato: {formato})")
+
+        nome = nome_do_arquivo(resp, url, formato)
+        reg = controle["arquivos"].get(url)
+        destino = os.path.join(p["originais"], nome)
+        if reg and reg.get("sha256") == sha and os.path.exists(destino) and not IGNORAR_CHECKPOINT:
+            log(f"   -> [SEM ALTERAÇÃO] {nome}")
+            return False
+
+        if reg and reg.get("sha256") != sha:
+            anterior = os.path.join(p["originais"], reg.get("arquivo", ""))
+            if reg.get("arquivo") and os.path.exists(anterior):
+                data_ant = (reg.get("coletado_em") or "sem-data")[:10]
+                shutil.move(anterior, os.path.join(p["versoes"], f"{data_ant}_{reg['arquivo']}"))
+                log(f"   [VERSÃO] {reg['arquivo']} mudou; versão de {data_ant} guardada em versoes/")
+
+        shutil.copyfile(caminho, destino)
+
+    planilhas = extrair_planilhas_do_zip(destino, p["originais"]) if formato == "zip" else [destino]
+    abas = []
+    for plan in planilhas:
+        fmt = detectar_formato(plan, os.path.splitext(plan)[1])
+        abas.extend(converter_para_csv(plan, fmt, p["tabelas"]))
+
+    controle["arquivos"][url] = {
+        "texto_link": item["texto"],
+        "url_pagina_link": item["url_original"],
+        "arquivo": nome,
+        "formato": formato,
+        "sha256": sha,
+        "tamanho_bytes": os.path.getsize(destino),
+        "abas": abas,
+        "coletado_em": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    log(f"   [OK] {nome} ({formato}) -> {len(abas)} aba(s) convertida(s) em CSV")
+    return True
+
+
+def reconverter(bloco):
+    p = pastas(bloco)
+    total = 0
+    for plan in sorted(glob.glob(os.path.join(p["originais"], "*"))):
+        fmt = detectar_formato(plan, os.path.splitext(plan)[1])
+        if fmt in ("xlsx", "xls", "ods", "csv"):
+            total += len(converter_para_csv(plan, fmt, p["tabelas"]))
+    log(f"[IJSN] {bloco}: {total} aba(s) reconvertida(s) a partir dos originais.")
+
+
+def processar_bloco(bloco):
+    p = pastas(bloco)
+    controle = carregar_json(p["controle"], {"bloco": bloco, "titulo": BLOCOS[bloco]["titulo"], "arquivos": {}})
+    controle.setdefault("arquivos", {})
+
+    try:
+        url_pagina, achados = localizar_planilhas(bloco)
+    except Exception as e:
+        aviso(f"[{bloco}] Falha ao abrir a página: {e}")
+        return 1
+    if MODO_EXECUCAO == "teste_rapido":
+        achados = achados[:1]
+
+    erros, mudou = 0, False
+    for item in achados:
+        try:
+            mudou |= processar_arquivo(item, p, controle)
+        except Exception as e:
+            erros += 1
+            aviso(f"[{bloco}] {item['texto'] or item['url']}: {e}")
+
+    if mudou:
+        controle["url_pagina"] = url_pagina
+        controle["ultima_mudanca"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        salvar_json(p["controle"], controle)
+    return erros
+
+
+def main():
+    if BLOCO_IJSN != "todos" and BLOCO_IJSN not in BLOCOS:
+        raise SystemExit(f"BLOCO_IJSN inválido: {BLOCO_IJSN}. Use 'todos' ou um de: {', '.join(BLOCOS)}")
+    if MODO_EXECUCAO not in ("mensal", "historico_completo", "teste_rapido", "apenas_tabular"):
+        raise SystemExit(f"MODO_EXECUCAO inválido: {MODO_EXECUCAO}")
+
+    blocos = list(BLOCOS) if BLOCO_IJSN == "todos" else [BLOCO_IJSN]
+    log(f"[IJSN] Modo={MODO_EXECUCAO} | Blocos: {', '.join(blocos)}")
+    erros = 0
+    for b in blocos:
+        if MODO_EXECUCAO == "apenas_tabular":
+            reconverter(b)
+        else:
+            erros += processar_bloco(b)
+    log(f"[IJSN] Fim. Erros: {erros}.")
+
+
+if __name__ == "__main__":
+    main()
