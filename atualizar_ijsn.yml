@@ -1,0 +1,89 @@
+name: Atualizar Planilhas IJSN (Pobreza e Déficit Habitacional)
+
+on:
+  schedule:
+    # Toda terça-feira às 09:00 de Brasília (12:00 UTC). Só gera commit quando a planilha do site mudar.
+    - cron: '0 12 * * 2'
+  workflow_dispatch:
+    inputs:
+      bloco:
+        description: 'Qual painel coletar'
+        required: true
+        default: 'todos'
+        type: choice
+        options:
+          - todos
+          - pobreza
+          - deficit_habitacional
+      modo:
+        description: 'Modo de execução (mensal, historico_completo, teste_rapido, apenas_tabular)'
+        required: true
+        default: 'mensal'
+        type: choice
+        options:
+          - mensal
+          - historico_completo
+          - teste_rapido
+          - apenas_tabular
+
+permissions:
+  contents: write
+
+jobs:
+  coletar_ijsn:
+    name: Planilhas IJSN
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BLOCO_IJSN: ${{ github.event_name == 'schedule' && 'todos' || inputs.bloco }}
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
+      BRANCH: ${{ github.ref_name }}
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pandas openpyxl xlrd odfpy
+
+      - name: Executar coletor IJSN
+        run: python coletor_ijsn.py
+
+      - name: Commit e push
+        env:
+          PADRAO: 'dados/ijsn'
+          MENSAGEM: 'chore(ijsn): atualizar planilhas de pobreza e déficit habitacional [skip ci]'
+        run: |
+          git config user.name 'Robô IJSN'
+          git config user.email 'robo@gazeta.dados'
+
+          if [ ! -e "$PADRAO" ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -A -- "$PADRAO"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
