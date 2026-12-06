@@ -1,0 +1,1762 @@
+{
+  "bloco": "economia_criativa",
+  "titulo": "Boletins de Economia Criativa",
+  "arquivos": {
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Economia%20Criativa%20-%201%C2%BA%20Trimestre%20de%202026.pdf?v=1781189883000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2026 Ver: Economia Criativa - 1º Trimestre de 2026",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Economia%20Criativa%20-%201%C2%BA%20Trimestre%20de%202026.pdf?v=1781189883000",
+      "arquivo": "economia_criativa_-_1_trimestre_de_2026.pdf",
+      "formato": "pdf",
+      "sha256": "a36e3678e04a2b426e13b6b2d84dccdd964a8d0fff26651ac64ab98ccabb0345",
+      "tamanho_bytes": 790647,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "economia_criativa_-_1_trimestre_de_2026__p05_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "economia_criativa_-_1_trimestre_de_2026__p06_t1.csv",
+          "linhas": 9,
+          "colunas": 24
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "economia_criativa_-_1_trimestre_de_2026__p09_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 12, tabela 1",
+          "csv": "economia_criativa_-_1_trimestre_de_2026__p12_t1.csv",
+          "linhas": 11,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:14"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/economia-criativa-2o-trimestre-de-2026.pdf?v=1795804792000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2026 Ver: Economia Criativa - 2º Trimestre de 2026",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/economia-criativa-2o-trimestre-de-2026.pdf?v=1795804792000",
+      "arquivo": "economia-criativa-2o-trimestre-de-2026.pdf",
+      "formato": "pdf",
+      "sha256": "357bdb05182974178fd4f6a97530901d911c160004b4529258be1623379c20ee",
+      "tamanho_bytes": 1543682,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "economia-criativa-2o-trimestre-de-2026__p05_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "economia-criativa-2o-trimestre-de-2026__p06_t1.csv",
+          "linhas": 7,
+          "colunas": 27
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "economia-criativa-2o-trimestre-de-2026__p09_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 12, tabela 1",
+          "csv": "economia-criativa-2o-trimestre-de-2026__p12_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:17"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim%20Anual%20da%20Economia%20Criativa%20-%202025.pdf?v=1784230004000": {
+      "texto_link": "Boletim Anual da Economia Criativa - 2025 Ver: Boletim Anual da Economia Criativa - 2025",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim%20Anual%20da%20Economia%20Criativa%20-%202025.pdf?v=1784230004000",
+      "arquivo": "boletim_anual_da_economia_criativa_-_2025.pdf",
+      "formato": "pdf",
+      "sha256": "ed04e5877a24a67a65b2b8a1e30af745a178a1acb2012b5be4217bf738add27c",
+      "tamanho_bytes": 7310964,
+      "abas": [
+        {
+          "aba": "página 13, tabela 2",
+          "csv": "boletim_anual_da_economia_criativa_-_2025__p13_t2.csv",
+          "linhas": 2,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:22"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/%282024%29%20web.pdf?v=1744922965000": {
+      "texto_link": "Boletim Anual da Economia Criativa - 2024 Ver: Boletim Anual da Economia Criativa - 2024",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/%282024%29%20web.pdf?v=1744922965000",
+      "arquivo": "2024_web.pdf",
+      "formato": "pdf",
+      "sha256": "722a58d4ae0dbdf9a9e0ece4d16905e4eb259ddd2d2d0f949fc4015bd4081a18",
+      "tamanho_bytes": 824267,
+      "abas": [
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "2024_web__p06_t1.csv",
+          "linhas": 2,
+          "colunas": 4
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "2024_web__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 9",
+          "csv": "2024_web__p08_t9.csv",
+          "linhas": 2,
+          "colunas": 2
+        },
+        {
+          "aba": "página 9, tabela 3",
+          "csv": "2024_web__p09_t3.csv",
+          "linhas": 11,
+          "colunas": 5
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:25"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/%282023%29%20web.pdf?v=1744922964000": {
+      "texto_link": "Boletim Anual da Economia Criativa - 2023 Ver: Boletim Anual da Economia Criativa - 2023",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/%282023%29%20web.pdf?v=1744922964000",
+      "arquivo": "2023_web.pdf",
+      "formato": "pdf",
+      "sha256": "885a181c3880ffd79fa83d7c54071dc3354bfec0cfc314338992ab59a5d4a616",
+      "tamanho_bytes": 823582,
+      "abas": [
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "2023_web__p06_t1.csv",
+          "linhas": 2,
+          "colunas": 4
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "2023_web__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 9",
+          "csv": "2023_web__p08_t9.csv",
+          "linhas": 2,
+          "colunas": 2
+        },
+        {
+          "aba": "página 9, tabela 3",
+          "csv": "2023_web__p09_t3.csv",
+          "linhas": 9,
+          "colunas": 5
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:27"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia%20Criativa%20-%204%C2%BA%20Trimestre%20de%202025.pdf?v=1773410281000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2025 Ver: Economia Criativa - 4º Trimestre de 2025",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia%20Criativa%20-%204%C2%BA%20Trimestre%20de%202025.pdf?v=1773410281000",
+      "arquivo": "economia_criativa_-_4_trimestre_de_2025.pdf",
+      "formato": "pdf",
+      "sha256": "2d91d725c370d630167e285916c17a9bfd01dbddfa9b95faca991c0608c9799c",
+      "tamanho_bytes": 1474384,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "economia_criativa_-_4_trimestre_de_2025__p05_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "economia_criativa_-_4_trimestre_de_2025__p06_t1.csv",
+          "linhas": 7,
+          "colunas": 27
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "economia_criativa_-_4_trimestre_de_2025__p09_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 12, tabela 1",
+          "csv": "economia_criativa_-_4_trimestre_de_2025__p12_t1.csv",
+          "linhas": 13,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:30"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Economia%20Criativa%20-%203%C2%BA%20Trimestre%20de%202025.pdf?v=1765312963000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2025 Ver: Economia Criativa - 3º Trimestre de 2025",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Economia%20Criativa%20-%203%C2%BA%20Trimestre%20de%202025.pdf?v=1765312963000",
+      "arquivo": "economia_criativa_-_3_trimestre_de_2025.pdf",
+      "formato": "pdf",
+      "sha256": "fb1928c5fd4a6210fc219f9073a600288287dfe9d229550d92622c0d8543cc96",
+      "tamanho_bytes": 1381143,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "economia_criativa_-_3_trimestre_de_2025__p05_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "economia_criativa_-_3_trimestre_de_2025__p06_t1.csv",
+          "linhas": 7,
+          "colunas": 26
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "economia_criativa_-_3_trimestre_de_2025__p09_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 12, tabela 1",
+          "csv": "economia_criativa_-_3_trimestre_de_2025__p12_t1.csv",
+          "linhas": 9,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:32"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_2TRI_2025.pdf?v=1757600979000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2025 Ver: Economia Criativa - 2º Trimestre de 2025",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_2TRI_2025.pdf?v=1757600979000",
+      "arquivo": "boletim_economia_criativa_2tri_2025.pdf",
+      "formato": "pdf",
+      "sha256": "6e4b315e95c325c8f6579f0e2fe81e52e84cabd44d6add6f7fd7c62d9795a74d",
+      "tamanho_bytes": 1362213,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economia_criativa_2tri_2025__p05_t1.csv",
+          "linhas": 38,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economia_criativa_2tri_2025__p06_t1.csv",
+          "linhas": 5,
+          "colunas": 26
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_2tri_2025__p09_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_2tri_2025__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:35"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%201%20Trim%202025%20VF.pdf?v=1749661198000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2025 Ver: Economia Criativa - 1º Trimestre de 2025",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%201%20Trim%202025%20VF.pdf?v=1749661198000",
+      "arquivo": "boletim_economiacriativa_1_trim_2025_vf.pdf",
+      "formato": "pdf",
+      "sha256": "ed0e890730a09df40fb0772b50839f4b1ece1f9c7a149c05e8d23d0fb8df8d46",
+      "tamanho_bytes": 745651,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2025_vf__p04_t1.csv",
+          "linhas": 37,
+          "colunas": 6
+        },
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2025_vf__p05_t1.csv",
+          "linhas": 11,
+          "colunas": 27
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2025_vf__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 10, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2025_vf__p10_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:37"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%204%20Trim%202024%20VF.pdf?v=1743687808000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2024 Ver: Economia Criativa - 4º Trimestre de 2024",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%204%20Trim%202024%20VF.pdf?v=1743687808000",
+      "arquivo": "boletim_economiacriativa_4_trim_2024_vf.pdf",
+      "formato": "pdf",
+      "sha256": "355878d28342add14699b9aea6b0e35bfefee10b539562f5bbfb1e3d1e1869d0",
+      "tamanho_bytes": 1722211,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2024_vf__p05_t1.csv",
+          "linhas": 37,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2024_vf__p06_t1.csv",
+          "linhas": 10,
+          "colunas": 27
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2024_vf__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2024_vf__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:40"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%203%20Trim%202024%20VF.pdf?v=1734439275000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2024 Ver: Economia Criativa - 3º Trimestre de 2024",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%203%20Trim%202024%20VF.pdf?v=1734439275000",
+      "arquivo": "boletim_economiacriativa_3_trim_2024_vf.pdf",
+      "formato": "pdf",
+      "sha256": "df5af95bc3323f49600f931df271ecfe4e6be3db957f19112c8c41cc5f272182",
+      "tamanho_bytes": 1719812,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2024_vf__p05_t1.csv",
+          "linhas": 35,
+          "colunas": 9
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2024_vf__p06_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2024_vf__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2024_vf__p11_t1.csv",
+          "linhas": 11,
+          "colunas": 28
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:42"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_Economia_Criativa_2T24.pdf?v=1728916290000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2024 Ver: Economia Criativa - 2º Trimestre de 2024",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_Economia_Criativa_2T24.pdf?v=1728916290000",
+      "arquivo": "boletim_economia_criativa_2t24.pdf",
+      "formato": "pdf",
+      "sha256": "fe66ccbcf028fdc99b907ae88e366798ba04c25528f71b8cf34712876bf7c20c",
+      "tamanho_bytes": 1718235,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economia_criativa_2t24__p05_t1.csv",
+          "linhas": 35,
+          "colunas": 9
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economia_criativa_2t24__p06_t1.csv",
+          "linhas": 12,
+          "colunas": 28
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_2t24__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_2t24__p11_t1.csv",
+          "linhas": 9,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:45"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%201%20Trim%202024%20%20VF.pdf?v=1723666956000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2024 Ver: Economia Criativa - 1º Trimestre de 2024",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%201%20Trim%202024%20%20VF.pdf?v=1723666956000",
+      "arquivo": "boletim_economiacriativa_1_trim_2024_vf.pdf",
+      "formato": "pdf",
+      "sha256": "56c051aa161f3708ad0648264d0d8ee53228c4bd4a732f852b151c17c0e82d94",
+      "tamanho_bytes": 1721498,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2024_vf__p05_t1.csv",
+          "linhas": 35,
+          "colunas": 9
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2024_vf__p06_t1.csv",
+          "linhas": 10,
+          "colunas": 26
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2024_vf__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economiacriativa_1_trim_2024_vf__p11_t1.csv",
+          "linhas": 9,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:48"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/resenhas_pdf/Nota%20T%C3%A9cnica%20ECONOMIA%20CRIATIVA%20Dez2024%20VF%20atualizado.pdf?v=1737997875000": {
+      "texto_link": "Nota Técnica Economia Criativa Ver: Nota Técnica Economia Criativa",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/resenhas_pdf/Nota%20T%C3%A9cnica%20ECONOMIA%20CRIATIVA%20Dez2024%20VF%20atualizado.pdf?v=1737997875000",
+      "arquivo": "nota_tecnica_economia_criativa_dez2024_vf_atualizado.pdf",
+      "formato": "pdf",
+      "sha256": "b3a0a55ffd007b7d1eb041d4b99f52634a7e72b5414de59e91258247f0e3d199",
+      "tamanho_bytes": 479355,
+      "abas": [
+        {
+          "aba": "página 3, tabela 1",
+          "csv": "nota_tecnica_economia_criativa_dez2024_vf_atualizado__p03_t1.csv",
+          "linhas": 33,
+          "colunas": 5
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:49"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/TD57_Economia_Criativa_no_Espirito_Santo.pdf?v=1734439490000": {
+      "texto_link": "TD57_Economia_Criativa_no_Espirito_Santo Ver: TD57_Economia_Criativa_no_Espirito_Santo",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/TD57_Economia_Criativa_no_Espirito_Santo.pdf?v=1734439490000",
+      "arquivo": "td57_economia_criativa_no_espirito_santo.pdf",
+      "formato": "pdf",
+      "sha256": "60d27f4524dde004dbd0915a0f603927c8215103d500245d89a93bac33fb2657",
+      "tamanho_bytes": 3196373,
+      "abas": [
+        {
+          "aba": "página 15, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p15_t1.csv",
+          "linhas": 9,
+          "colunas": 2
+        },
+        {
+          "aba": "página 17, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p17_t1.csv",
+          "linhas": 29,
+          "colunas": 8
+        },
+        {
+          "aba": "página 18, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p18_t1.csv",
+          "linhas": 27,
+          "colunas": 8
+        },
+        {
+          "aba": "página 19, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p19_t1.csv",
+          "linhas": 4,
+          "colunas": 4
+        },
+        {
+          "aba": "página 20, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p20_t1.csv",
+          "linhas": 8,
+          "colunas": 3
+        },
+        {
+          "aba": "página 21, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p21_t1.csv",
+          "linhas": 13,
+          "colunas": 2
+        },
+        {
+          "aba": "página 22, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p22_t1.csv",
+          "linhas": 13,
+          "colunas": 2
+        },
+        {
+          "aba": "página 22, tabela 2",
+          "csv": "td57_economia_criativa_no_espirito_santo__p22_t2.csv",
+          "linhas": 12,
+          "colunas": 2
+        },
+        {
+          "aba": "página 23, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p23_t1.csv",
+          "linhas": 15,
+          "colunas": 5
+        },
+        {
+          "aba": "página 28, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p28_t1.csv",
+          "linhas": 4,
+          "colunas": 4
+        },
+        {
+          "aba": "página 50, tabela 2",
+          "csv": "td57_economia_criativa_no_espirito_santo__p50_t2.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 54, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p54_t1.csv",
+          "linhas": 9,
+          "colunas": 2
+        },
+        {
+          "aba": "página 55, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p55_t1.csv",
+          "linhas": 4,
+          "colunas": 4
+        },
+        {
+          "aba": "página 60, tabela 1",
+          "csv": "td57_economia_criativa_no_espirito_santo__p60_t1.csv",
+          "linhas": 15,
+          "colunas": 5
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:55"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%204%20Trim%202023.pdf?v=1712671953000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2023 Ver: Economia Criativa - 4º Trimestre de 2023",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa/Boletim_EconomiaCriativa%204%20Trim%202023.pdf?v=1712671953000",
+      "arquivo": "boletim_economiacriativa_4_trim_2023.pdf",
+      "formato": "pdf",
+      "sha256": "12c903280a1b57bb990fbae2671ba07f096e42815f91dc7e3bb8094afa8b3a5f",
+      "tamanho_bytes": 1721070,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2023__p05_t1.csv",
+          "linhas": 35,
+          "colunas": 7
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2023__p06_t1.csv",
+          "linhas": 10,
+          "colunas": 27
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2023__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economiacriativa_4_trim_2023__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:41:57"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_EconomiaCriativa%203%20Trim%202023.pdf?v=1702669949000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2023 Ver: Economia Criativa - 3º Trimestre de 2023",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_EconomiaCriativa%203%20Trim%202023.pdf?v=1702669949000",
+      "arquivo": "boletim_economiacriativa_3_trim_2023.pdf",
+      "formato": "pdf",
+      "sha256": "de7d9b0acf2326734732a6cf078f6d428580ce1137f0abfed9e958271b3a49f9",
+      "tamanho_bytes": 1719664,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2023__p05_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2023__p06_t1.csv",
+          "linhas": 13,
+          "colunas": 27
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2023__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economiacriativa_3_trim_2023__p11_t1.csv",
+          "linhas": 10,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:00"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_EconomiaCriativa%202%20Trim%202023.pdf?v=1702669948000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2023 Ver: Economia Criativa - 2º Trimestre de 2023",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_EconomiaCriativa%202%20Trim%202023.pdf?v=1702669948000",
+      "arquivo": "boletim_economiacriativa_2_trim_2023.pdf",
+      "formato": "pdf",
+      "sha256": "23b0a96cf5e03a2f57812ea20f8b91b733204df173c8f7fcbac29a8dba14c23a",
+      "tamanho_bytes": 1716564,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletim_economiacriativa_2_trim_2023__p05_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economiacriativa_2_trim_2023__p06_t1.csv",
+          "linhas": 9,
+          "colunas": 26
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economiacriativa_2_trim_2023__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economiacriativa_2_trim_2023__p11_t1.csv",
+          "linhas": 10,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:02"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa_NovasCNAEs1Trim2023.pdf?v=1693408650000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2023 Ver: Economia Criativa - 1º Trimestre de 2023",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa_NovasCNAEs1Trim2023.pdf?v=1693408650000",
+      "arquivo": "boletimeconomiacriativa_novascnaes1trim2023.pdf",
+      "formato": "pdf",
+      "sha256": "a8999403ec923f06e3ea5c359934476f1f441422ba4daae6dac3e0e37257a2f1",
+      "tamanho_bytes": 1714041,
+      "abas": [
+        {
+          "aba": "página 5, tabela 1",
+          "csv": "boletimeconomiacriativa_novascnaes1trim2023__p05_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletimeconomiacriativa_novascnaes1trim2023__p09_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 10, tabela 1",
+          "csv": "boletimeconomiacriativa_novascnaes1trim2023__p10_t1.csv",
+          "linhas": 8,
+          "colunas": 26
+        },
+        {
+          "aba": "página 12, tabela 1",
+          "csv": "boletimeconomiacriativa_novascnaes1trim2023__p12_t1.csv",
+          "linhas": 13,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:05"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa04T2022.pdf?v=1680196671000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2022 Ver: Economia Criativa - 4º Trimestre de 2022",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa04T2022.pdf?v=1680196671000",
+      "arquivo": "boletimeconomiacriativa04t2022.pdf",
+      "formato": "pdf",
+      "sha256": "49f8bf8344a9a70f041f23f1fb591ca0f694cadfebab54d0de176846ea6e8b6d",
+      "tamanho_bytes": 1702427,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletimeconomiacriativa04t2022__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletimeconomiacriativa04t2022__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletimeconomiacriativa04t2022__p09_t1.csv",
+          "linhas": 6,
+          "colunas": 27
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletimeconomiacriativa04t2022__p11_t1.csv",
+          "linhas": 10,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:07"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa.pdf?v=1677680342000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2022 Ver: Economia Criativa - 3º Trimestre de 2022",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa.pdf?v=1677680342000",
+      "arquivo": "boletimeconomiacriativa.pdf",
+      "formato": "pdf",
+      "sha256": "0a53c6e6b2fbddfe46439c77c2f54f12efecc95d825a75d40209da7237d1f556",
+      "tamanho_bytes": 812400,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletimeconomiacriativa__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletimeconomiacriativa__p08_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletimeconomiacriativa__p09_t1.csv",
+          "linhas": 9,
+          "colunas": 15
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletimeconomiacriativa__p11_t1.csv",
+          "linhas": 11,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:10"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativaII_Trim_2022.pdf?v=1677680345000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2022 Ver: Economia Criativa - 2º Trimestre de 2022",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativaII_Trim_2022.pdf?v=1677680345000",
+      "arquivo": "boletimeconomiacriativaii_trim_2022.pdf",
+      "formato": "pdf",
+      "sha256": "9581cc20f8da8148e2d49330da5fcecd8bace5c365e7524972d8f27fbce7671d",
+      "tamanho_bytes": 1702957,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletimeconomiacriativaii_trim_2022__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletimeconomiacriativaii_trim_2022__p08_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletimeconomiacriativaii_trim_2022__p09_t1.csv",
+          "linhas": 6,
+          "colunas": 27
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletimeconomiacriativaii_trim_2022__p11_t1.csv",
+          "linhas": 14,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:12"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa-I_Trim_2022.pdf?v=1677680348000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2022 Ver: Economia Criativa - 1º Trimestre de 2022",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/BoletimEconomiaCriativa-I_Trim_2022.pdf?v=1677680348000",
+      "arquivo": "boletimeconomiacriativa-i_trim_2022.pdf",
+      "formato": "pdf",
+      "sha256": "9b74a965094dcdaaa7cd4f0ea0fc99a1c2e0c26f22cafd6c20e6cdc85cc50a2e",
+      "tamanho_bytes": 1515356,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletimeconomiacriativa-i_trim_2022__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletimeconomiacriativa-i_trim_2022__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletimeconomiacriativa-i_trim_2022__p09_t1.csv",
+          "linhas": 8,
+          "colunas": 27
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletimeconomiacriativa-i_trim_2022__p11_t1.csv",
+          "linhas": 11,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:15"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_4T16_FINAL.pdf?v=1677680400000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2016 Ver: Economia Criativa - 4º Trimestre de 2016",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_4T16_FINAL.pdf?v=1677680400000",
+      "arquivo": "boletim_economia_criativa_4t16_final.pdf",
+      "formato": "pdf",
+      "sha256": "1265ddfc8f0904fa31bb029f8017ac75bc7715425bf38270ea3d7a9348251e38",
+      "tamanho_bytes": 1382731,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_4t16_final__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_4t16_final__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_4t16_final__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_4t16_final__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_4t16_final__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_4t16_final__p09_t1.csv",
+          "linhas": 6,
+          "colunas": 27
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_4t16_final__p11_t1.csv",
+          "linhas": 9,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:17"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_3T16_Final.pdf?v=1677680403000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2016 Ver: Economia Criativa - 3º Trimestre de 2016",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_3T16_Final.pdf?v=1677680403000",
+      "arquivo": "boletim_economia_criativa_3t16_final.pdf",
+      "formato": "pdf",
+      "sha256": "d53372c3afc9b24dd9f27598e27c9aa560370067e2693378d2bc493ac25a77ab",
+      "tamanho_bytes": 1302045,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_3t16_final__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_3t16_final__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_3t16_final__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_3t16_final__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_3t16_final__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_3t16_final__p09_t1.csv",
+          "linhas": 5,
+          "colunas": 27
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_3t16_final__p11_t1.csv",
+          "linhas": 10,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:20"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_2Tri2016.pdf?v=1677680405000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2016 Ver: Economia Criativa - 2º Trimestre de 2016",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_2Tri2016.pdf?v=1677680405000",
+      "arquivo": "boletim_economia_criativa_2tri2016.pdf",
+      "formato": "pdf",
+      "sha256": "bb5d79014b8954730aa8591432dff00789d4f0ac191f1c2fc935cf56ef5a2b38",
+      "tamanho_bytes": 1308867,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_2tri2016__p04_t1.csv",
+          "linhas": 3,
+          "colunas": 9
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_2tri2016__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_2tri2016__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_2tri2016__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_2tri2016__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_2tri2016__p09_t1.csv",
+          "linhas": 2,
+          "colunas": 10
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_2tri2016__p11_t1.csv",
+          "linhas": 3,
+          "colunas": 6
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:22"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_de_Economia_Criativa_4Tirmestre2017.pdf?v=1677680388000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2017 Ver: Economia Criativa - 4º Trimestre de 2017",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_de_Economia_Criativa_4Tirmestre2017.pdf?v=1677680388000",
+      "arquivo": "boletim_de_economia_criativa_4tirmestre2017.pdf",
+      "formato": "pdf",
+      "sha256": "b857b33a18e1466e60d6d453299b140b1392ddbc83c53410b50c8f03b24de2a7",
+      "tamanho_bytes": 1582287,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_de_economia_criativa_4tirmestre2017__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_de_economia_criativa_4tirmestre2017__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_de_economia_criativa_4tirmestre2017__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_de_economia_criativa_4tirmestre2017__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 4
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_de_economia_criativa_4tirmestre2017__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:24"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_de_Economia_Criativa_3_Trimestre_2017.pdf?v=1677680392000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2017 Ver: Economia Criativa - 3º Trimestre de 2017",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_de_Economia_Criativa_3_Trimestre_2017.pdf?v=1677680392000",
+      "arquivo": "boletim_de_economia_criativa_3_trimestre_2017.pdf",
+      "formato": "pdf",
+      "sha256": "3a96bd50d361beff7196bfb78b33d98e1e069996718099cae3d8aeafce7434c4",
+      "tamanho_bytes": 1623005,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_de_economia_criativa_3_trimestre_2017__p04_t1.csv",
+          "linhas": 3,
+          "colunas": 9
+        },
+        {
+          "aba": "página 4, tabela 2",
+          "csv": "boletim_de_economia_criativa_3_trimestre_2017__p04_t2.csv",
+          "linhas": 2,
+          "colunas": 1
+        },
+        {
+          "aba": "página 4, tabela 3",
+          "csv": "boletim_de_economia_criativa_3_trimestre_2017__p04_t3.csv",
+          "linhas": 2,
+          "colunas": 1
+        },
+        {
+          "aba": "página 4, tabela 6",
+          "csv": "boletim_de_economia_criativa_3_trimestre_2017__p04_t6.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 9",
+          "csv": "boletim_de_economia_criativa_3_trimestre_2017__p04_t9.csv",
+          "linhas": 2,
+          "colunas": 6
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:26"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa_2Trimestre_2017.pdf?v=1677680395000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2017 Ver: Economia Criativa - 2º Trimestre de 2017",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Economia_Criativa_2Trimestre_2017.pdf?v=1677680395000",
+      "arquivo": "economia_criativa_2trimestre_2017.pdf",
+      "formato": "pdf",
+      "sha256": "4073e9578af2c2828ddd9dd17d0d5ab2733a9b1366223dae17d92e87ba4c49a3",
+      "tamanho_bytes": 1461811,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "economia_criativa_2trimestre_2017__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "economia_criativa_2trimestre_2017__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "economia_criativa_2trimestre_2017__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "economia_criativa_2trimestre_2017__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "economia_criativa_2trimestre_2017__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "economia_criativa_2trimestre_2017__p09_t1.csv",
+          "linhas": 8,
+          "colunas": 27
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "economia_criativa_2trimestre_2017__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:29"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_1Tri2017.pdf?v=1677680398000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2017 Ver: Economia Criativa - 1º Trimestre de 2017",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_1Tri2017.pdf?v=1677680398000",
+      "arquivo": "boletim_economia_criativa_1tri2017.pdf",
+      "formato": "pdf",
+      "sha256": "1cfb13473d14a1cc7012cd80932846570e3e1d05b64b39bcf53a5df1e27ece91",
+      "tamanho_bytes": 1694646,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_1tri2017__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_1tri2017__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_1tri2017__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_1tri2017__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_1tri2017__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_1tri2017__p09_t1.csv",
+          "linhas": 7,
+          "colunas": 27
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_1tri2017__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:31"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/PNAD_Continua-Economia_Criativa_04T2018.pdf?v=1677680378000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2018 Ver: Economia Criativa - 4º Trimestre de 2018",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/PNAD_Continua-Economia_Criativa_04T2018.pdf?v=1677680378000",
+      "arquivo": "pnad_continua-economia_criativa_04t2018.pdf",
+      "formato": "pdf",
+      "sha256": "263a043617e6b451575b04fd534082239ac5b87ee1070a33efb33aa800cb570c",
+      "tamanho_bytes": 1509589,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "pnad_continua-economia_criativa_04t2018__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "pnad_continua-economia_criativa_04t2018__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "pnad_continua-economia_criativa_04t2018__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "pnad_continua-economia_criativa_04t2018__p08_t1.csv",
+          "linhas": 26,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:34"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2018.pdf?v=1677680381000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2018 Ver: Economia Criativa - 3º Trimestre de 2018",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2018.pdf?v=1677680381000",
+      "arquivo": "boletim_economia_criativa_03t_2018.pdf",
+      "formato": "pdf",
+      "sha256": "1da7e841fac8e46a6ef8875bcb8a873c23f00625a71ae0a91b97549e31804a2f",
+      "tamanho_bytes": 1424276,
+      "abas": [
+        {
+          "aba": "página 3, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2018__p03_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 3, tabela 2",
+          "csv": "boletim_economia_criativa_03t_2018__p03_t2.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 3, tabela 3",
+          "csv": "boletim_economia_criativa_03t_2018__p03_t3.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 6, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2018__p06_t1.csv",
+          "linhas": 26,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:36"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/PNAD_Continua_Economia-Criativa_2T2018.pdf?v=1677680383000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2018 Ver: Economia Criativa - 2º Trimestre de 2018",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/PNAD_Continua_Economia-Criativa_2T2018.pdf?v=1677680383000",
+      "arquivo": "pnad_continua_economia-criativa_2t2018.pdf",
+      "formato": "pdf",
+      "sha256": "e4badd4312ec212c2ea5606f92a5f5f0e519ebe602351590bc77faaea1310f14",
+      "tamanho_bytes": 1479465,
+      "abas": [
+        {
+          "aba": "página 3, tabela 1",
+          "csv": "pnad_continua_economia-criativa_2t2018__p03_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 3, tabela 2",
+          "csv": "pnad_continua_economia-criativa_2t2018__p03_t2.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 3, tabela 3",
+          "csv": "pnad_continua_economia-criativa_2t2018__p03_t3.csv",
+          "linhas": 2,
+          "colunas": 6
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:38"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_1T_2018.pdf?v=1677680385000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2018 Ver: Economia Criativa - 1º Trimestre de 2018",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_1T_2018.pdf?v=1677680385000",
+      "arquivo": "boletim_economia_criativa_1t_2018.pdf",
+      "formato": "pdf",
+      "sha256": "e9f6e9626d4d10313817322c7570218004a4f23ffbd2a5ebebcdac9e654ab78a",
+      "tamanho_bytes": 1616651,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_1t_2018__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_1t_2018__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_1t_2018__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_1t_2018__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_1t_2018__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:40"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_04T_2019.pdf?v=1677680368000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2019 Ver: Economia Criativa - 4º Trimestre de 2019",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_04T_2019.pdf?v=1677680368000",
+      "arquivo": "boletim_economia_criativa_04t_2019.pdf",
+      "formato": "pdf",
+      "sha256": "466d799b3cefd31f67c79113c8f54823540a552427bceeff7f4a1740f2544c5d",
+      "tamanho_bytes": 1381149,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2019__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2019__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2019__p09_t1.csv",
+          "linhas": 8,
+          "colunas": 22
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2019__p11_t1.csv",
+          "linhas": 13,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:43"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2019.pdf?v=1677680371000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2019 Ver: Economia Criativa - 3º Trimestre de 2019",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2019.pdf?v=1677680371000",
+      "arquivo": "boletim_economia_criativa_03t_2019.pdf",
+      "formato": "pdf",
+      "sha256": "ab957d186a244fc5aef1367f1b3a46b72d4785c1068bf64e2e82d4309f477de0",
+      "tamanho_bytes": 1684856,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2019__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_03t_2019__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_03t_2019__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2019__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_03t_2019__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:45"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_02T_2019.pdf?v=1677680373000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2019 Ver: Economia Criativa - 2º Trimestre de 2019",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_02T_2019.pdf?v=1677680373000",
+      "arquivo": "boletim_economia_criativa_02t_2019.pdf",
+      "formato": "pdf",
+      "sha256": "ac01ebf4d73e5f04a5436f0c58487076dfe17cf9f2aeb34143ce448e5568bfa1",
+      "tamanho_bytes": 1694115,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2019__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_02t_2019__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_02t_2019__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2019__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_02t_2019__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:47"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_01T_2019.pdf?v=1677680376000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2019 Ver: Economia Criativa - 1º Trimestre de 2019",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_01T_2019.pdf?v=1677680376000",
+      "arquivo": "boletim_economia_criativa_01t_2019.pdf",
+      "formato": "pdf",
+      "sha256": "604f9da4545a6b4895f05ff169cb2ed28c78ec1991b9cd950a90bf0561eb3a81",
+      "tamanho_bytes": 1669486,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_01t_2019__p04_t1.csv",
+          "linhas": 4,
+          "colunas": 7
+        },
+        {
+          "aba": "página 4, tabela 4",
+          "csv": "boletim_economia_criativa_01t_2019__p04_t4.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 4, tabela 7",
+          "csv": "boletim_economia_criativa_01t_2019__p04_t7.csv",
+          "linhas": 2,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_01t_2019__p08_t1.csv",
+          "linhas": 3,
+          "colunas": 3
+        },
+        {
+          "aba": "página 8, tabela 4",
+          "csv": "boletim_economia_criativa_01t_2019__p08_t4.csv",
+          "linhas": 2,
+          "colunas": 3
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:50"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_04T_2020.pdf?v=1677680360000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2020 Ver: Economia Criativa - 4º Trimestre de 2020",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_04T_2020.pdf?v=1677680360000",
+      "arquivo": "boletim_economia_criativa_04t_2020.pdf",
+      "formato": "pdf",
+      "sha256": "1c72571a56342e85bdc132c9d8d01ee82d23441aa970a06e4d3c00c39a2c4acb",
+      "tamanho_bytes": 1519132,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2020__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2020__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2020__p09_t1.csv",
+          "linhas": 9,
+          "colunas": 25
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2020__p11_t1.csv",
+          "linhas": 14,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:52"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2020.pdf?v=1677680362000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2020 Ver: Economia Criativa - 3º Trimestre de 2020",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2020.pdf?v=1677680362000",
+      "arquivo": "boletim_economia_criativa_03t_2020.pdf",
+      "formato": "pdf",
+      "sha256": "0cded3f3f0b96ce149afea0fdba928cf3656319dfeaf0f7c4075736073ac68e2",
+      "tamanho_bytes": 1519784,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2020__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2020__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2020__p09_t1.csv",
+          "linhas": 6,
+          "colunas": 26
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2020__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:55"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_02T_2020.pdf?v=1677680364000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2020 Ver: Economia Criativa - 2º Trimestre de 2020",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_02T_2020.pdf?v=1677680364000",
+      "arquivo": "boletim_economia_criativa_02t_2020.pdf",
+      "formato": "pdf",
+      "sha256": "3f2d3a5eaab5a1266482ef497fca3357c5cf8f2546df2e22b2d71a90676de088",
+      "tamanho_bytes": 1443387,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2020__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2020__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2020__p09_t1.csv",
+          "linhas": 5,
+          "colunas": 22
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2020__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:57"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_1T_2020.pdf?v=1677680366000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2020 Ver: Economia Criativa - 1º Trimestre de 2020",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_1T_2020.pdf?v=1677680366000",
+      "arquivo": "boletim_economia_criativa_1t_2020.pdf",
+      "formato": "pdf",
+      "sha256": "fbfad58ba7d86b5d186d7ea2f9d498e0d84c79109523191ed8a56e5e183db9eb",
+      "tamanho_bytes": 1352602,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_1t_2020__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_1t_2020__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_1t_2020__p09_t1.csv",
+          "linhas": 7,
+          "colunas": 26
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_1t_2020__p11_t1.csv",
+          "linhas": 11,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:42:59"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_04T_2021.pdf?v=1677680350000": {
+      "texto_link": "Economia Criativa - 4º Trimestre de 2021 Ver: Economia Criativa - 4º Trimestre de 2021",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_04T_2021.pdf?v=1677680350000",
+      "arquivo": "boletim_economia_criativa_04t_2021.pdf",
+      "formato": "pdf",
+      "sha256": "60caf02c95d8a6a85c1db5397108c836c10b3579db36d7297308e50687259199",
+      "tamanho_bytes": 1517172,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2021__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2021__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2021__p09_t1.csv",
+          "linhas": 8,
+          "colunas": 25
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_04t_2021__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 26
+        }
+      ],
+      "coletado_em": "2026-12-06 22:43:02"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2021_v3.pdf?v=1677680352000": {
+      "texto_link": "Economia Criativa - 3º Trimestre de 2021 Ver: Economia Criativa - 3º Trimestre de 2021",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_03T_2021_v3.pdf?v=1677680352000",
+      "arquivo": "boletim_economia_criativa_03t_2021_v3.pdf",
+      "formato": "pdf",
+      "sha256": "f3642b6e001db8bfd0f04139f556cc24dbd0ab3769cf0631d640b0e621b1f88a",
+      "tamanho_bytes": 1450043,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2021_v3__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2021_v3__p08_t1.csv",
+          "linhas": 28,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2021_v3__p09_t1.csv",
+          "linhas": 7,
+          "colunas": 25
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_03t_2021_v3__p11_t1.csv",
+          "linhas": 12,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:43:04"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_02T_2021.pdf?v=1677680355000": {
+      "texto_link": "Economia Criativa - 2º Trimestre de 2021 Ver: Economia Criativa - 2º Trimestre de 2021",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_02T_2021.pdf?v=1677680355000",
+      "arquivo": "boletim_economia_criativa_02t_2021.pdf",
+      "formato": "pdf",
+      "sha256": "92253afa4d05d4d824ec462fdb3dd98d71a2a9a846c19552d31e2bf3835a990c",
+      "tamanho_bytes": 1515507,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2021__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2021__p08_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2021__p09_t1.csv",
+          "linhas": 7,
+          "colunas": 25
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_02t_2021__p11_t1.csv",
+          "linhas": 13,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:43:07"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_01T_2021.pdf?v=1677680357000": {
+      "texto_link": "Economia Criativa - 1º Trimestre de 2021 Ver: Economia Criativa - 1º Trimestre de 2021",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/boletins/Boletim_Economia_Criativa_01T_2021.pdf?v=1677680357000",
+      "arquivo": "boletim_economia_criativa_01t_2021.pdf",
+      "formato": "pdf",
+      "sha256": "c12719ccf04c0f262540beaba4819eddbde0e9e85d1e59110dbc4591680f4cdf",
+      "tamanho_bytes": 1704230,
+      "abas": [
+        {
+          "aba": "página 4, tabela 1",
+          "csv": "boletim_economia_criativa_01t_2021__p04_t1.csv",
+          "linhas": 36,
+          "colunas": 6
+        },
+        {
+          "aba": "página 8, tabela 1",
+          "csv": "boletim_economia_criativa_01t_2021__p08_t1.csv",
+          "linhas": 29,
+          "colunas": 3
+        },
+        {
+          "aba": "página 9, tabela 1",
+          "csv": "boletim_economia_criativa_01t_2021__p09_t1.csv",
+          "linhas": 7,
+          "colunas": 26
+        },
+        {
+          "aba": "página 11, tabela 1",
+          "csv": "boletim_economia_criativa_01t_2021__p11_t1.csv",
+          "linhas": 11,
+          "colunas": 27
+        }
+      ],
+      "coletado_em": "2026-12-06 22:43:09"
+    }
+  },
+  "url_pagina": "https://ijsn.es.gov.br/publicacoes/boletins/economia-criativa",
+  "ultima_mudanca": "2026-12-06 22:43:09"
+}
