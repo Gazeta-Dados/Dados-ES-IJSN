@@ -1,0 +1,54 @@
+{
+  "bloco": "deficit_habitacional",
+  "titulo": "Déficit Habitacional",
+  "arquivos": {
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Deficit_Habitacional/Dicion%C3%A1rio%20de%20Dados%20%20-%20D%C3%A9ficit%20Habitacional.xlsx?v=1779905724000": {
+      "texto_link": "Dicionário de Dados - Déficit Habitacional Ver: Dicionário de Dados - Déficit Habitacional",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Deficit_Habitacional/Dicion%C3%A1rio%20de%20Dados%20%20-%20D%C3%A9ficit%20Habitacional.xlsx?v=1779905724000",
+      "arquivo": "dicionario_de_dados_-_deficit_habitacional.xlsx",
+      "formato": "xlsx",
+      "sha256": "fda5ec33fcf5afe0fd2e0dd524ce6049ccfd7e2985ea868c7f3ac3572eaad148",
+      "tamanho_bytes": 11302,
+      "abas": [
+        {
+          "aba": "Famílias",
+          "csv": "dicionario_de_dados_-_deficit_habitacional__familias.csv",
+          "linhas": 6,
+          "colunas": 7
+        },
+        {
+          "aba": "Pessoas",
+          "csv": "dicionario_de_dados_-_deficit_habitacional__pessoas.csv",
+          "linhas": 11,
+          "colunas": 7
+        }
+      ],
+      "coletado_em": "2026-12-06 21:12:30"
+    },
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Deficit_Habitacional/Dados.zip?v=1780318184000": {
+      "texto_link": "Dados Ver: Dados",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Deficit_Habitacional/Dados.zip?v=1780318184000",
+      "arquivo": "dados.zip",
+      "formato": "zip",
+      "sha256": "522d774529b6a9a9c5cb02f80806d7e8f459e9b6cbaa1e9a44a7adb33ac5b66e",
+      "tamanho_bytes": 4727249,
+      "abas": [
+        {
+          "aba": "csv",
+          "csv": "familias__csv.csv",
+          "linhas": 3685,
+          "colunas": 5
+        },
+        {
+          "aba": "csv",
+          "csv": "pessoas__csv.csv",
+          "linhas": 675503,
+          "colunas": 10
+        }
+      ],
+      "coletado_em": "2026-12-06 21:12:35"
+    }
+  },
+  "url_pagina": "https://ijsn.es.gov.br/paineis-interativos/deficit-habitacional",
+  "ultima_mudanca": "2026-12-06 21:12:35"
+}

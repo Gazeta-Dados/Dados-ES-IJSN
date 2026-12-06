@@ -1,0 +1,18 @@
+﻿Metadado,
+Coluna,Descrição
+Pop_CadUnico ,População do CaUnico com cadastro atualizado nos últimos três anos.
+Estimativa_Pobreza,Estimativa de pobreza na população: Nº  Pobres /Estimativa de população 
+Estimativa_ExtPobreza,Estimativa de Extrema pobreza na população: Nº  Ext. Pobres/Estimativa de população
+FamDom_ColetaLixo_Perc, Percentual de famílias que vivem em domicílios com acesso à coleta de lixo 
+FamDom_EsgotamentoSant_Perc,Percentual de famílias que vivem em domicílios com esgotamento sanitário adequado e inadequado 
+FamDom_AbastecimentoAgua_Perc,Percentual de famílias que vivem em domicílios com abastecimento de água adequado e inadequado
+FreqEscola_4a17anos_Perc,Percentual pessoas com idade entre 4 e 17 anos  que frequentam a escola
+PIA_14+_Perc,"População em idade ativa (pessoas a partir dos 14 anos), ocupadas e não ocupada (%)"
+PIA_Setor,PIA ocupada por setor formal e informal
+IDGM,Indice de Gestão Descentralizada municipal (IGD-M)
+RespFam_Sexo_Perc,Percentual de responsáveis pela família por sexo 
+Pessoas_CorRaca_Perc,Percentual de pessoas por cor ou raça 
+Pobres_SitDom_Perc,"Percentual de pobres cadastrados, por situação do domicílio"
+ExtPobres_SitDom_Perc,"Percentual de extremamente pobres cadastrados, por situação do domicílio"
+Pobres_CorRaca_Sexo_Perc," Percentual de pobres no CadÚnico entre os diferentes segmentos étnico raciais por sexo, Espírito Santo, 2022"
+ExtPobres_CorRaca_Sexo_Perc,"Tabela 14 - Percentual de extremamente pobres por sexo e cor ou raça, 2022"

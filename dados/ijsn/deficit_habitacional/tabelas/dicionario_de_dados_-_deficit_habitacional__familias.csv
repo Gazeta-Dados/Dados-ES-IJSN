@@ -1,0 +1,6 @@
+﻿Dado,Descrição,Unidade de medida,Tipo do Dado,Fonte,Periodicidade,Observações
+CAT_LOCAL,Município de residência da família cadastrada no Cadastro Único.,Municípios do ES,texto,CadÚnico,Bianual,—
+CAT_ANO,Ano de referência das informações.,Anos,inteiro,CadÚnico,Bianual,—
+CAT_RURAL_URBANA,Classificação da localização do domicílio em área urbana ou rural.,Categoria,texto,CadÚnico,Bianual,Valores esperados: Urbana/Rural
+CAT_HAB_PRECARIA,Classificação relacionada à condição de habitação da família.,Categoria,texto,CadÚnico,Bianual,"Valores esperados: Ônus, Habitação Precária, Adensado, Cômodo"
+QTD_FAMILIAS,Quantidade de famílias identificadas no recorte analisado.,Número de famílias,inteiro,CadÚnico,Bianual,Medida agregada

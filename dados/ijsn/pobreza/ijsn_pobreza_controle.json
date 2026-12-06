@@ -1,0 +1,91 @@
+{
+  "bloco": "pobreza",
+  "titulo": "Perfil da Pobreza no Espírito Santo",
+  "arquivos": {
+    "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Perfil_da_Pobreza/Base%20de%20dados%20Perfil%20da%20Pobreza_.xlsx": {
+      "texto_link": "Base de Dados do Perfil da Pobreza (MS Excel)",
+      "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Perfil_da_Pobreza/Base%20de%20dados%20Perfil%20da%20Pobreza_.xlsx",
+      "arquivo": "base_de_dados_perfil_da_pobreza.xlsx",
+      "formato": "xlsx",
+      "sha256": "8329a03c026c932855ebee6a581b34377dff8f12374236c9fd8813519f2d1f4a",
+      "tamanho_bytes": 279064,
+      "abas": [
+        {
+          "aba": "Dados Munic",
+          "csv": "base_de_dados_perfil_da_pobreza__dados_munic.csv",
+          "linhas": 313,
+          "colunas": 34
+        },
+        {
+          "aba": "Ano",
+          "csv": "base_de_dados_perfil_da_pobreza__ano.csv",
+          "linhas": 6,
+          "colunas": 1
+        },
+        {
+          "aba": "IDF_Munic",
+          "csv": "base_de_dados_perfil_da_pobreza__idf_munic.csv",
+          "linhas": 391,
+          "colunas": 3
+        },
+        {
+          "aba": "Localizacao_Munic",
+          "csv": "base_de_dados_perfil_da_pobreza__localizacao_munic.csv",
+          "linhas": 79,
+          "colunas": 9
+        },
+        {
+          "aba": "Localizacao_Micro_ES",
+          "csv": "base_de_dados_perfil_da_pobreza__localizacao_micro_es.csv",
+          "linhas": 12,
+          "colunas": 3
+        },
+        {
+          "aba": "Dados Microrregiao",
+          "csv": "base_de_dados_perfil_da_pobreza__dados_microrregiao.csv",
+          "linhas": 45,
+          "colunas": 123
+        },
+        {
+          "aba": "IDF_Micro_ES",
+          "csv": "base_de_dados_perfil_da_pobreza__idf_micro_es.csv",
+          "linhas": 56,
+          "colunas": 10
+        },
+        {
+          "aba": "CorRaca",
+          "csv": "base_de_dados_perfil_da_pobreza__corraca.csv",
+          "linhas": 6,
+          "colunas": 2
+        },
+        {
+          "aba": "Sexo",
+          "csv": "base_de_dados_perfil_da_pobreza__sexo.csv",
+          "linhas": 3,
+          "colunas": 2
+        },
+        {
+          "aba": "Dados ES ",
+          "csv": "base_de_dados_perfil_da_pobreza__dados_es.csv",
+          "linhas": 5,
+          "colunas": 6
+        },
+        {
+          "aba": "Dados ES Arranjos",
+          "csv": "base_de_dados_perfil_da_pobreza__dados_es_arranjos.csv",
+          "linhas": 53,
+          "colunas": 6
+        },
+        {
+          "aba": "Metadado",
+          "csv": "base_de_dados_perfil_da_pobreza__metadado.csv",
+          "linhas": 18,
+          "colunas": 2
+        }
+      ],
+      "coletado_em": "2026-12-06 21:12:28"
+    }
+  },
+  "url_pagina": "https://ijsn.es.gov.br/paineis-interativos/perfil-da-pobreza-no-espirito-santo",
+  "ultima_mudanca": "2026-12-06 21:12:28"
+}

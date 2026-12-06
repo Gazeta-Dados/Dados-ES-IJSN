@@ -1,0 +1,11 @@
+﻿Dado,Descrição,Tipo de Dado,Unidade de medida,Fonte,Periodicidade,Observações
+CAT_LOCAL,Município de residência da pessoa cadastrada no Cadastro Único.,texto,Municípios do ES,CadÚnico,Bianual,—
+CAT_ANO,Ano de referência das informações.,inteiro,Anos,CadÚnico,Bianual,—
+CAT_SEXO,Sexo da pessoa cadastrada.,texto,Categoria,CadÚnico,Bianual,Valores como masculino e feminino.
+CAT_RACA,Raça/cor autodeclarada da pessoa cadastrada.,texto,Categoria,CadÚnico,Bianual,Segue classificação oficial do IBGE.
+CAT_DEFIC,Indicação de deficiência da pessoa cadastrada.,texto,Categoria,CadÚnico,Bianual,Valores como sim ou não.
+CAT_FUNC,Condição de ocupação ou vínculo de trabalho declarado pela pessoa cadastrada.,texto,Categoria,CadÚnico,Bianual,"Ex.: empregado com carteira, militar etc."
+CAT_FX_ETARIA,Faixa etária da pessoa cadastrada.,texto,Faixa etária,CadÚnico,Bianual,Agrupamentos por idade.
+CAT_ESC,Nível de escolaridade declarado pela pessoa cadastrada.,texto,Escolaridade,CadÚnico,Bianual,"Ex.: fundamental, médio, superior etc."
+CAT_HAB,Classificação da condição habitacional da família/pessoa cadastrada.,texto,Categoria,CadÚnico,Bianual,"Valores esperados: Ônus, Habitação Precária, Adensado, Cômodo"
+QTD_PESSOAS,Quantidade de pessoas no recorte analisado.,inteiro,Número de pessoas,CadÚnico,Bianual,Medida agregada.
