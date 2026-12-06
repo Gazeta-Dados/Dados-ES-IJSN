@@ -1,8 +1,8 @@
-name: Atualizar Planilhas IJSN (Pobreza e Déficit Habitacional)
+name: Atualizar Planilhas e Boletins IJSN
 
 on:
   schedule:
-    # Toda terça-feira às 09:00 de Brasília (12:00 UTC). Só gera commit quando a planilha do site mudar.
+    # Toda terça-feira às 09:00 de Brasília (12:00 UTC). Só gera commit quando algo mudar no site.
     - cron: '0 12 * * 2'
   workflow_dispatch:
     inputs:
@@ -15,6 +15,8 @@ on:
           - todos
           - pobreza
           - deficit_habitacional
+          - turismo
+          - economia_criativa
       modo:
         description: 'Modo de execução (mensal, historico_completo, teste_rapido, apenas_tabular)'
         required: true
@@ -29,15 +31,20 @@ on:
 permissions:
   contents: write
 
+env:
+  MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
+  BRANCH: ${{ github.ref_name }}
+  GIT_NOME: 'Robô IJSN'
+  GIT_EMAIL: 'robo@gazeta.dados'
+
 jobs:
-  coletar_ijsn:
-    name: Planilhas IJSN
+  ijsn_pobreza:
+    name: Perfil da Pobreza no ES
+    if: ${{ github.event_name == 'schedule' || inputs.bloco == 'todos' || inputs.bloco == 'pobreza' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      BLOCO_IJSN: ${{ github.event_name == 'schedule' && 'todos' || inputs.bloco }}
-      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
-      BRANCH: ${{ github.ref_name }}
+      BLOCO_IJSN: pobreza
 
     steps:
       - name: Baixar repositório
@@ -49,18 +56,189 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependências
-        run: pip install requests beautifulsoup4 pandas openpyxl xlrd odfpy
+        run: pip install requests beautifulsoup4 pandas openpyxl xlrd odfpy pdfplumber
 
-      - name: Executar coletor IJSN
+      - name: Executar coletor
         run: python coletor_ijsn.py
 
       - name: Commit e push
         env:
-          PADRAO: 'dados/ijsn'
-          MENSAGEM: 'chore(ijsn): atualizar planilhas de pobreza e déficit habitacional [skip ci]'
+          PADRAO: 'dados/ijsn/pobreza'
+          MENSAGEM: 'chore(ijsn): atualizar perfil da pobreza [skip ci]'
         run: |
-          git config user.name 'Robô IJSN'
-          git config user.email 'robo@gazeta.dados'
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
+
+          if [ ! -e "$PADRAO" ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -A -- "$PADRAO"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
+
+  ijsn_deficit_habitacional:
+    name: Déficit Habitacional
+    if: ${{ github.event_name == 'schedule' || inputs.bloco == 'todos' || inputs.bloco == 'deficit_habitacional' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BLOCO_IJSN: deficit_habitacional
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pandas openpyxl xlrd odfpy pdfplumber
+
+      - name: Executar coletor
+        run: python coletor_ijsn.py
+
+      - name: Commit e push
+        env:
+          PADRAO: 'dados/ijsn/deficit_habitacional'
+          MENSAGEM: 'chore(ijsn): atualizar déficit habitacional [skip ci]'
+        run: |
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
+
+          if [ ! -e "$PADRAO" ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -A -- "$PADRAO"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
+
+  ijsn_turismo:
+    name: Economia do Turismo
+    if: ${{ github.event_name == 'schedule' || inputs.bloco == 'todos' || inputs.bloco == 'turismo' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BLOCO_IJSN: turismo
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pandas openpyxl xlrd odfpy pdfplumber
+
+      - name: Executar coletor
+        run: python coletor_ijsn.py
+
+      - name: Commit e push
+        env:
+          PADRAO: 'dados/ijsn/turismo'
+          MENSAGEM: 'chore(ijsn): atualizar economia do turismo [skip ci]'
+        run: |
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
+
+          if [ ! -e "$PADRAO" ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -A -- "$PADRAO"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
+
+  ijsn_economia_criativa:
+    name: Boletins de Economia Criativa
+    if: ${{ github.event_name == 'schedule' || inputs.bloco == 'todos' || inputs.bloco == 'economia_criativa' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BLOCO_IJSN: economia_criativa
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pandas openpyxl xlrd odfpy pdfplumber
+
+      - name: Executar coletor
+        run: python coletor_ijsn.py
+
+      - name: Commit e push
+        env:
+          PADRAO: 'dados/ijsn/economia_criativa'
+          MENSAGEM: 'chore(ijsn): atualizar boletins de economia criativa [skip ci]'
+        run: |
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
 
           if [ ! -e "$PADRAO" ]; then
             echo "Nenhum arquivo gerado, nada a commitar."
