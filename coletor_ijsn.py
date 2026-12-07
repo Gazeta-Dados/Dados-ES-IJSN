@@ -4,7 +4,9 @@ Coletor das planilhas (Excel) dos painéis interativos do IJSN.
 Blocos:
   pobreza               https://ijsn.es.gov.br/paineis-interativos/perfil-da-pobreza-no-espirito-santo
   deficit_habitacional  https://ijsn.es.gov.br/paineis-interativos/deficit-habitacional
-  turismo               https://ijsn.es.gov.br/paineis-interativos/turismo
+  turismo               https://observatoriodoturismo.es.gov.br/#dados (planilhas e boletins trimestrais em PDF)
+                        + https://conecta-turismo.labic.net/painel/aereo (boletins do painel Conecta Turismo)
+                        + https://ijsn.es.gov.br/paineis-interativos/turismo (complementar)
   economia_criativa     https://ijsn.es.gov.br/publicacoes/boletins/economia-criativa
                         (boletins: também baixa os PDFs, segue as subpáginas e extrai as tabelas)
 
@@ -59,7 +61,30 @@ BLOCOS = {
     },
     "turismo": {
         "titulo": "Economia do Turismo",
-        "url": "https://ijsn.es.gov.br/paineis-interativos/turismo",
+        "fontes": [
+            {
+                # Observatório do Turismo do ES: planilhas da seção de dados e boletins trimestrais em PDF
+                "url": "https://observatoriodoturismo.es.gov.br/#dados",
+                "aceita_pdf": True,
+                "seguir_subpaginas": True,
+                "palavras_subpagina": ("dados", "boletim", "boletins", "pesquisa", "trimestr", "relatorio",
+                                       "indicador", "publicac", "estatistic", "demanda", "ocupacao", "fluxo"),
+            },
+            {
+                # Painel Conecta Turismo (LabIC/Ufes): boletins do painel (aba "Boletim")
+                "url": "https://conecta-turismo.labic.net/painel/aereo",
+                "escopo": "https://conecta-turismo.labic.net/",
+                "aceita_pdf": True,
+                "seguir_subpaginas": True,
+                "palavras_subpagina": ("boletim", "boletins", "painel", "dados", "download", "relatorio"),
+            },
+            {
+                # Painel de turismo do IJSN (fonte complementar)
+                "url": "https://ijsn.es.gov.br/paineis-interativos/turismo",
+                "aceita_pdf": False,
+                "seguir_subpaginas": False,
+            },
+        ],
     },
     "economia_criativa": {
         "titulo": "Boletins de Economia Criativa",
@@ -192,6 +217,27 @@ def eh_subpagina(url, url_pagina):
     return u.path.startswith(caminho_base + "/")
 
 
+RE_URL_ARQUIVO = re.compile(
+    r"""(?:https?:)?//[^\s"'<>()\\]+?\.(?:pdf|xlsx|xlsm|xls|ods|csv|zip)(?=[?#"'\s<>)\\]|$)"""
+    r"""|(?<=["'])/[^\s"'<>()\\]+?\.(?:pdf|xlsx|xlsm|xls|ods|csv|zip)(?=[?#"'])""",
+    flags=re.I,
+)
+
+
+def links_no_codigo(soup, url_pagina, aceita_pdf, contexto=""):
+    """Procura endereços de arquivos dentro de scripts e atributos (ex.: dados de páginas em React/Next.js)."""
+    achados = []
+    codigo = str(soup).replace("\\/", "/").replace("\\u002F", "/").replace("&amp;", "&")
+    for bruto in set(RE_URL_ARQUIVO.findall(codigo)):
+        url = urljoin(url_pagina, bruto)
+        if url.lower().split("?")[0].endswith(".pdf") and not aceita_pdf:
+            continue
+        nome = unquote(os.path.basename(urlparse(url).path))
+        achados.append({"url": url, "url_original": url, "texto": f"{contexto} | {nome}" if contexto else nome,
+                        "motivo": "endereço no código da página"})
+    return sorted(achados, key=lambda x: x["url"])
+
+
 def links_de_arquivo(soup, url_pagina, aceita_pdf, contexto=""):
     achados = []
     for a in soup.find_all("a", href=True):
@@ -219,24 +265,43 @@ def links_de_arquivo(soup, url_pagina, aceita_pdf, contexto=""):
     return achados
 
 
-def localizar_planilhas(bloco):
+def fontes_do_bloco(bloco):
+    """Lista de páginas de origem do bloco. Aceita 'url' (uma página) ou 'fontes' (várias)."""
     cfg = BLOCOS[bloco]
-    url_pagina = os.getenv(f"URL_IJSN_{bloco.upper()}", cfg["url"])
+    fontes = cfg.get("fontes") or [{
+        "url": cfg["url"],
+        "aceita_pdf": cfg.get("aceita_pdf", False),
+        "seguir_subpaginas": cfg.get("seguir_subpaginas", False),
+    }]
+    # Para testes: URL_IJSN_<BLOCO>="url1,url2" troca as URLs na mesma ordem
+    trocas = [u.strip() for u in os.getenv(f"URL_IJSN_{bloco.upper()}", "").split(",") if u.strip()]
+    return [dict(f, url=trocas[i]) if i < len(trocas) else dict(f) for i, f in enumerate(fontes)]
+
+
+def varrer_fonte(bloco, fonte):
+    url_pagina = fonte["url"]
+    escopo = fonte.get("escopo") or url_pagina  # até onde o robô pode navegar
+    aceita_pdf = fonte.get("aceita_pdf", False)
+    palavras = tuple(fonte.get("palavras_subpagina") or ())
     soup = baixar_html(url_pagina)
-    aceita_pdf = cfg.get("aceita_pdf", False)
+    candidatos = links_de_arquivo(soup, url_pagina, aceita_pdf) + links_no_codigo(soup, url_pagina, aceita_pdf)
 
-    candidatos = links_de_arquivo(soup, url_pagina, aceita_pdf)
-
-    if cfg.get("seguir_subpaginas"):
-        # Percorre em cadeia as subpáginas (boletins e paginação como /page/2), até o limite
+    if fonte.get("seguir_subpaginas"):
+        # Percorre em cadeia as subpáginas (boletins, publicações, paginação), até o limite.
+        # Com 'palavras_subpagina', só entra em links cujo texto/endereço tenha uma das palavras.
         def subpaginas_de(sopa, origem):
             for a in sopa.find_all("a", href=True):
                 sub = urljoin(origem, a["href"].strip()).split("#")[0]
-                if eh_subpagina(sub, url_pagina):
-                    yield sub
+                if not eh_subpagina(sub, escopo):
+                    continue
+                if palavras:
+                    alvo = normalizar_chave(f"{a.get_text(' ', strip=True)} {unquote(sub)}")
+                    if not any(p in alvo for p in palavras):
+                        continue
+                yield sub
 
-        visitadas = {url_pagina.rstrip("/")}
-        fila = [s for s in subpaginas_de(soup, url_pagina)]
+        visitadas = {url_pagina.split("#")[0].rstrip("/")}
+        fila = list(subpaginas_de(soup, url_pagina))
         abertas = 0
         while fila and abertas < LIMITE_SUBPAGINAS:
             sub = fila.pop(0)
@@ -252,30 +317,48 @@ def localizar_planilhas(bloco):
             tag_titulo = sopa_sub.find("h1") or sopa_sub.find("title")
             titulo = limpar_texto(tag_titulo.get_text(" ", strip=True)) if tag_titulo else ""
             candidatos.extend(links_de_arquivo(sopa_sub, sub, aceita_pdf, contexto=titulo))
+            candidatos.extend(links_no_codigo(sopa_sub, sub, aceita_pdf, contexto=titulo))
             fila.extend(s for s in subpaginas_de(sopa_sub, sub) if s.rstrip("/") not in visitadas)
-        log(f"[IJSN] {bloco}: {abertas} subpágina(s) verificada(s)")
+        log(f"[IJSN] {bloco}: {abertas} subpágina(s) verificada(s) em {url_pagina}")
         if fila and abertas >= LIMITE_SUBPAGINAS:
-            aviso(f"[{bloco}] Limite de {LIMITE_SUBPAGINAS} subpáginas atingido; alguns boletins podem ter ficado de fora.")
+            aviso(f"[{bloco}] Limite de {LIMITE_SUBPAGINAS} subpáginas atingido em {url_pagina}; "
+                  "alguns arquivos podem ter ficado de fora.")
+
+    for it in candidatos:
+        it["fonte"] = url_pagina
+    iframes = [urljoin(url_pagina, f.get("src", "")) for f in soup.find_all(["iframe", "embed"]) if f.get("src")]
+    return candidatos, iframes
+
+
+def localizar_planilhas(bloco):
+    candidatos, urls_ok = [], []
+    for fonte in fontes_do_bloco(bloco):
+        try:
+            achados_fonte, iframes = varrer_fonte(bloco, fonte)
+        except Exception as e:
+            aviso(f"[{bloco}] Falha ao abrir {fonte['url']}: {e}")
+            continue
+        urls_ok.append(fonte["url"])
+        log(f"[IJSN] {bloco}: {len(achados_fonte)} link(s) de arquivo em {fonte['url']}")
+        if not achados_fonte:
+            aviso(f"[{bloco}] Nenhum arquivo de dados encontrado em {fonte['url']}. "
+                  "O link pode ser gerado por JavaScript ou estar dentro do painel.")
+            for src in iframes:
+                log(f"   [INFO] Painel/iframe na página: {src}")
+        candidatos.extend(achados_fonte)
+
+    if not urls_ok:
+        raise RuntimeError("nenhuma das páginas de origem pôde ser aberta")
 
     achados, vistos = [], set()
     for it in candidatos:
         if it["url"] not in vistos:
             vistos.add(it["url"])
             achados.append(it)
-
-    # Links de dados costumam ficar também em iframes/embeds; registra para ajudar no diagnóstico
-    iframes = [urljoin(url_pagina, f.get("src", "")) for f in soup.find_all(["iframe", "embed"]) if f.get("src")]
-    log(f"[IJSN] {bloco}: {len(achados)} arquivo(s) de dados em {url_pagina}")
+    log(f"[IJSN] {bloco}: {len(achados)} arquivo(s) de dados no total")
     for it in achados:
         log(f"   - {it['texto'] or '(sem texto)'} -> {it['url']} [{it['motivo']}]")
-    if not achados:
-        aviso(
-            f"[{bloco}] Nenhum link de planilha encontrado em {url_pagina}. "
-            "O link pode ser gerado por JavaScript ou estar dentro do painel."
-        )
-        for src in iframes:
-            log(f"   [INFO] Painel/iframe na página: {src}")
-    return url_pagina, achados
+    return " | ".join(urls_ok), achados
 
 
 # ---------------------------------------------------------------------------
@@ -445,6 +528,7 @@ def processar_arquivo(item, p, controle):
     controle["arquivos"][url] = {
         "texto_link": item["texto"],
         "url_pagina_link": item["url_original"],
+        "fonte": item.get("fonte", ""),
         "arquivo": nome,
         "formato": formato,
         "sha256": sha,
@@ -479,6 +563,7 @@ def gerar_catalogo(bloco):
             "tabelas_csv": len(reg.get("abas", [])),
             "lista_csv": "; ".join(f"tabelas/{a['csv']}" for a in reg.get("abas", [])),
             "coletado_em": reg.get("coletado_em", ""),
+            "fonte": reg.get("fonte", ""),
             "url": url,
         })
     if linhas:
