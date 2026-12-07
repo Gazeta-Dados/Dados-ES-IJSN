@@ -17,6 +17,7 @@ baixa, compara com a versão anterior (hash) e, quando mudou:
   dados/ijsn/<bloco>/tabelas/<arquivo>__<aba>.csv  cada aba da planilha convertida em CSV
   dados/ijsn/<bloco>/tabelas/<arquivo>__p01_t1.csv tabelas extraídas dos PDFs (página 1, tabela 1)
   dados/ijsn/<bloco>/ijsn_<bloco>_catalogo.csv     lista de tudo o que foi coletado, com os CSVs de cada arquivo
+  dados/ijsn/<bloco>/ijsn_<bloco>_consolidado.json todas as tabelas do painel num JSON só, para uso em app
   dados/ijsn/<bloco>/ijsn_<bloco>_controle.json    links encontrados, hashes e datas de coleta
 
 Variáveis de ambiente:
@@ -548,6 +549,8 @@ def reconverter(bloco):
         if fmt in ("xlsx", "xls", "ods", "csv", "pdf"):
             total += len(converter(plan, fmt, p["tabelas"]))
     log(f"[IJSN] {bloco}: {total} aba(s) reconvertida(s) a partir dos originais.")
+    gerar_catalogo(bloco)
+    gerar_json_consolidado(bloco)
 
 
 def gerar_catalogo(bloco):
@@ -569,6 +572,153 @@ def gerar_catalogo(bloco):
     if linhas:
         pd.DataFrame(linhas).to_csv(os.path.join(p["base"], f"ijsn_{bloco}_catalogo.csv"),
                                     index=False, encoding="utf-8-sig")
+
+
+# ---------------------------------------------------------------------------
+# JSON consolidado (todas as tabelas do painel num arquivo só, para uso em app)
+# ---------------------------------------------------------------------------
+
+LIMITE_REGISTROS_JSON = 50_000
+RE_NUM_BR = re.compile(r"^-?\d{1,3}(\.\d{3})+(,\d+)?$|^-?\d+,\d+$")
+RE_NUM_PONTO = re.compile(r"^-?\d+(\.\d+)?([eE][-+]?\d+)?$")
+
+
+def converter_valor(txt, origem):
+    """Texto da célula -> número quando for inequívoco; senão mantém o texto. Vazio -> None."""
+    t = limpar_texto(txt)
+    if t == "" or t.lower() in ("nan", "none", "-", "–", "—", "..."):
+        return None if t.lower() in ("", "nan", "none") else t
+    num = None
+    if RE_NUM_BR.match(t) and not (origem in ("xlsx", "xls", "ods") and "," not in t):
+        num = float(t.replace(".", "").replace(",", "."))      # padrão brasileiro: 1.234,5 / 61,4 / 210.300
+    elif RE_NUM_PONTO.match(t):
+        num = float(t)                                           # células numéricas do Excel: 8.1 / 30000.0
+    if num is None:
+        return t
+    return int(num) if num.is_integer() and abs(num) < 1e15 else round(num, 6)
+
+
+def eh_texto(v):
+    return isinstance(v, str) and v.strip() != ""
+
+
+def estruturar_tabela(caminho_csv, origem):
+    """
+    Lê o CSV bruto de uma aba/tabela e identifica:
+      titulo   linhas iniciais com uma única célula (ex.: 'Tabela 1 – População em pobreza')
+      colunas  primeira linha seguinte com maioria de textos
+      notas    linhas finais com uma única célula (ex.: 'Fonte: IBGE')
+    """
+    bruto = pd.read_csv(caminho_csv, header=None, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    linhas = [[limpar_texto(c) for c in r] for r in bruto.values.tolist()]
+    linhas = [r for r in linhas if any(r)]
+    titulo, notas = [], []
+    largura = max((sum(1 for c in r if c) for r in linhas), default=0)
+    if largura <= 1:  # tabela de uma coluna só: não há como separar título de dados
+        linhas_titulo = False
+    else:
+        linhas_titulo = True
+    while linhas_titulo and linhas and sum(1 for c in linhas[0] if c) == 1 and len(linhas) > 2:
+        titulo.append(next(c for c in linhas[0] if c))
+        linhas.pop(0)
+    while linhas_titulo and linhas and sum(1 for c in linhas[-1] if c) == 1 and len(linhas) > 2:
+        notas.insert(0, next(c for c in linhas[-1] if c))
+        linhas.pop()
+    if not linhas:
+        return None
+
+    primeira = linhas[0]
+    preenchidas = [c for c in primeira if c]
+    textos = [c for c in preenchidas if not isinstance(converter_valor(c, origem), (int, float))]
+    tem_cabecalho = len(linhas) > 1 and preenchidas and len(textos) >= max(1, len(preenchidas) / 2)
+
+    if tem_cabecalho:
+        cab, corpo = primeira, linhas[1:]
+    else:
+        cab, corpo = [""] * len(primeira), linhas
+    colunas, usados = [], set()
+    for i, c in enumerate(cab):
+        nome = c or (f"coluna_{i + 1}" if i else "item")
+        base, n = nome, 2
+        while nome in usados:
+            nome = f"{base} ({n})"
+            n += 1
+        usados.add(nome)
+        colunas.append(nome)
+
+    registros_tab = [
+        {colunas[i]: converter_valor(v, origem) for i, v in enumerate(r[: len(colunas)])}
+        for r in corpo
+    ]
+    return {"titulo": " | ".join(titulo), "colunas": colunas, "registros": registros_tab, "notas": notas}
+
+
+def gerar_json_consolidado(bloco):
+    """dados/ijsn/<bloco>/ijsn_<bloco>_consolidado.json"""
+    p = pastas(bloco)
+    controle = carregar_json(p["controle"], {"arquivos": {}})
+    arquivos, total_tabelas, csv_usados = [], 0, set()
+
+    for url, reg in sorted(controle.get("arquivos", {}).items(), key=lambda kv: kv[1].get("arquivo", "")):
+        origem = reg.get("formato", "")
+        tabelas = []
+        for aba in reg.get("abas", []):
+            caminho = os.path.join(p["tabelas"], aba["csv"])
+            if not os.path.exists(caminho):
+                continue
+            csv_usados.add(aba["csv"])
+            try:
+                est = estruturar_tabela(caminho, origem)
+            except Exception as e:
+                log(f"   [AVISO] Não foi possível estruturar {aba['csv']}: {e}")
+                continue
+            if not est:
+                continue
+            item = {"nome": aba["aba"], "csv": f"tabelas/{aba['csv']}", "titulo": est["titulo"],
+                    "colunas": est["colunas"], "total_registros": len(est["registros"])}
+            if len(est["registros"]) > LIMITE_REGISTROS_JSON:
+                item["registros"] = None
+                item["observacao"] = "Tabela grande: use o arquivo indicado em 'csv'."
+            else:
+                item["registros"] = est["registros"]
+            item["notas"] = est["notas"]
+            tabelas.append(item)
+        total_tabelas += len(tabelas)
+        arquivos.append({
+            "titulo": reg.get("texto_link", ""),
+            "arquivo_original": f"originais/{reg.get('arquivo', '')}",
+            "formato": origem,
+            "fonte": reg.get("fonte", ""),
+            "url": url,
+            "coletado_em": reg.get("coletado_em", ""),
+            "tabelas": tabelas,
+        })
+
+    if not arquivos:
+        log(f"[IJSN] {bloco}: nada coletado ainda; JSON consolidado não gerado.")
+        return
+    consolidado = {
+        "metadados": {
+            "painel": BLOCOS[bloco]["titulo"],
+            "bloco": bloco,
+            "fontes": sorted({a["fonte"] for a in arquivos if a["fonte"]} or {BLOCOS[bloco].get("url", "")}),
+            "total_arquivos": len(arquivos),
+            "total_tabelas": total_tabelas,
+            "observacoes": [
+                "Cada arquivo coletado traz suas tabelas; cada tabela tem colunas e registros (uma linha = um objeto).",
+                "Números foram convertidos quando inequívocos; demais valores ficam como texto.",
+                "'titulo' e 'notas' vêm das linhas de título e de rodapé (fonte, notas) da própria tabela.",
+                "Tabelas extraídas de PDF podem ter colunas juntadas ou partidas: confira com o original antes de publicar.",
+            ],
+        },
+        "arquivos": arquivos,
+    }
+    caminho = os.path.join(p["base"], f"ijsn_{bloco}_consolidado.json")
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(consolidado, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"[IJSN] {bloco}: JSON consolidado com {len(arquivos)} arquivo(s) e {total_tabelas} tabela(s) "
+        f"-> {caminho} ({os.path.getsize(caminho) / 1024:.0f} KB)")
+
 
 
 def processar_bloco(bloco):
@@ -597,6 +747,7 @@ def processar_bloco(bloco):
         controle["ultima_mudanca"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         salvar_json(p["controle"], controle)
     gerar_catalogo(bloco)
+    gerar_json_consolidado(bloco)
     return erros
 
 
