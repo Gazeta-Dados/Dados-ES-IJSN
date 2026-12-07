@@ -5,6 +5,7 @@
     "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Perfil_da_Pobreza/Base%20de%20dados%20Perfil%20da%20Pobreza_.xlsx": {
       "texto_link": "Base de Dados do Perfil da Pobreza (MS Excel)",
       "url_pagina_link": "https://ijsn.es.gov.br/media/PublicacoesAnexos/Power_BI/Perfil_da_Pobreza/Base%20de%20dados%20Perfil%20da%20Pobreza_.xlsx",
+      "fonte": "https://ijsn.es.gov.br/paineis-interativos/perfil-da-pobreza-no-espirito-santo",
       "arquivo": "base_de_dados_perfil_da_pobreza.xlsx",
       "formato": "xlsx",
       "sha256": "8329a03c026c932855ebee6a581b34377dff8f12374236c9fd8813519f2d1f4a",
@@ -83,9 +84,9 @@
           "colunas": 2
         }
       ],
-      "coletado_em": "2026-12-06 22:41:08"
+      "coletado_em": "2026-12-07 00:46:19"
     }
   },
   "url_pagina": "https://ijsn.es.gov.br/paineis-interativos/perfil-da-pobreza-no-espirito-santo",
-  "ultima_mudanca": "2026-12-06 22:41:08"
+  "ultima_mudanca": "2026-12-07 00:46:19"
 }
